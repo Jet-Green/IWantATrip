@@ -813,6 +813,14 @@ const router = createRouter({
               ]
             },
             {
+              path: 'city-hero',
+              name: 'CityHeroPhotos',
+              component: () => import('../components/admin/CityHeroPhotos.vue'),
+              beforeEnter: () => {
+                if (!useAuth().user?.roles?.includes('admin')) return false
+              }
+            },
+            {
               path: 'interface',
               name: 'Interface',
               component: () => import('../components/admin/Interface.vue'),

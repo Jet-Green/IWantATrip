@@ -2,32 +2,29 @@
 import { useRouter } from 'vue-router';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useLocations } from '../../stores/locations';
+import CityHeroImage from '../CityHeroImage.vue';
+import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos';
 
 const locations = useLocations()
-const manifest = ref([])
+const photos = ref({ defaults: [], overrides: {} })
 const loadedPhoto = ref(null)
-const photoUrl = photo => `${import.meta.env.BASE_URL}city-hero/${photo.file}`
-const selectedPhoto = computed(() => manifest.value.find(photo =>
-  photo.city_ids?.includes(locations.location?._id) && photo.file &&
-  photo.author && photo.license && photo.license_url && photo.source_page
-))
+const showCredit = ref(false)
+const selectedPhoto = computed(() =>
+  resolveCityHeroPhoto(locations.location?._id, photos.value.defaults, photos.value.overrides)
+)
 
 onMounted(async () => {
-  try {
-    const response = await fetch(`${import.meta.env.BASE_URL}city-hero/manifest.json`)
-    if (!response.ok) return
-    const data = await response.json()
-    if (Array.isArray(data)) manifest.value = data
-  } catch { /* Keep the original background if the manifest is unavailable. */ }
+  photos.value = await fetchCityHeroPhotos({ allowPartial: true })
 })
 
 watch(selectedPhoto, (photo, previous, onCleanup) => {
+  showCredit.value = false
   loadedPhoto.value = null
   if (!photo) return
   let current = true
   const image = new Image()
   image.onload = () => { if (current) loadedPhoto.value = photo }
-  image.src = photoUrl(photo)
+  image.src = photo.image_url
   onCleanup(() => { current = false; image.onload = null })
 }, { immediate: true })
 
@@ -35,8 +32,8 @@ const router = useRouter()
 </script>
 <template>
   <div class="container" :class="{ 'container--photo': loadedPhoto }">
-    <img v-if="loadedPhoto" class="city-photo" :src="photoUrl(loadedPhoto)" alt=""
-      :style="{ objectPosition: loadedPhoto.css_object_position || '50% 50%' }" />
+    <CityHeroImage v-if="loadedPhoto" class="city-photo" :src="loadedPhoto.image_url"
+      :crop="loadedPhoto.crop" :mobile-crop="loadedPhoto.mobile_crop" />
     <div v-if="loadedPhoto" class="city-photo-shade" aria-hidden="true"></div>
     <a-row class="hero-content" type="flex" justify="center" align="center">
       <a-col :span="22" class="d-flex align-center">
@@ -105,11 +102,17 @@ const router = useRouter()
       </a-col>
     </a-row>
     <div v-if="loadedPhoto" class="photo-credit">
-      Фото: <a :href="loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.title || loadedPhoto.city }}</a> —
-      <a v-if="loadedPhoto.author_url" :href="loadedPhoto.author_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a><span v-else>{{ loadedPhoto.author }}</span>
-      / Wikimedia Commons · <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>.
-      Уменьшено, WebP; кадрирование при отображении.
-      <a :href="photoUrl(loadedPhoto)" target="_blank" rel="noopener noreferrer">Файл фото</a>
+      Фото: <a :href="loadedPhoto.author_url || loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a>
+      · <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>
+      · <button type="button" class="credit-details" @click="showCredit = true">О снимке</button>
+      <a-modal v-model:open="showCredit" title="О снимке" :footer="null">
+        <p><a :href="loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.title || 'Исходная фотография' }}</a></p>
+        <p>Фото: <a :href="loadedPhoto.author_url || loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a></p>
+        <p>Условия использования — <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>.</p>
+        <p>Формат версии для сайта — WebP. Кадр адаптирован к размеру экрана.</p>
+        <p v-if="loadedPhoto.rights_note" class="credit-note">{{ loadedPhoto.rights_note }}</p>
+        <a :href="loadedPhoto.image_url" target="_blank" rel="noopener noreferrer">Открыть фотографию сайта</a>
+      </a-modal>
     </div>
   </div>
 </template>
@@ -315,7 +318,7 @@ const router = useRouter()
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: inherit; pointer-events: none;
 }
-.city-photo { object-fit: cover; }
+
 .city-photo-shade {
   background: linear-gradient(180deg, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .8) 100%);
 }
@@ -329,9 +332,11 @@ const router = useRouter()
 .photo-credit {
   position: relative; z-index: 1; padding: 12px 5% 24px;
   color: #fff; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere;
-  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .credit-details { background: transparent; border: 0; padding: 0; font: inherit; text-transform: none; cursor: pointer; }
+  a, .credit-details { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, .credit-details:focus-visible { outline: 2px solid white; outline-offset: 3px; }
 }
+.credit-note { white-space: pre-line; }
 @media (max-width: 767px) {
   .container--photo .hero-content { min-height: calc(100svh - 115px); padding-bottom: 20px; }
   .city-photo-shade {
