@@ -94,7 +94,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <a-layout-header :style="{ position: 'fixed', zIndex: 999, width: '100%', background: 'transparent' }">
+  <a-layout-header :class="{ 'home-header': route.path === '/' }" :style="{ position: 'fixed', zIndex: 999, width: '100%', background: 'transparent' }">
     <a-row type="flex" justify="center">
       <a-col :span="22">
         <a-row type="flex" justify="space-between">
@@ -105,8 +105,7 @@ onMounted(() => {
 
           <a-col class="top_menu">
             <button type="button" ref="locationBar" class="location" @click="selectLocationDialog = !selectLocationDialog"
-              aria-haspopup="dialog" :aria-expanded="selectLocationDialog"
-              style="cursor: pointer; border: 0; font-family: inherit; font-weight: bold">
+              aria-haspopup="dialog" :aria-expanded="selectLocationDialog">
               <span class="mdi mdi-map-marker-outline"></span>
               <span>
                 {{ selectedLocationName }}
@@ -228,7 +227,12 @@ onMounted(() => {
 
 .location {
   background-color: #ff6600;
-  color: #152028;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  text-transform: none;
+  border: 0;
+  cursor: pointer;
   border-radius: 60px;
   // height: 100%;
   display: flex;
@@ -296,6 +300,10 @@ onMounted(() => {
   padding: 10px;
   border-radius: 60px;
   height: 60px;
+}
+
+.home-header .transparent-container {
+  background-color: transparent;
 }
 
 .nav-btn {

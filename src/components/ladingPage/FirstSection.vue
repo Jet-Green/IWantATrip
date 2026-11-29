@@ -317,8 +317,7 @@ const router = useRouter()
 }
 .city-photo { object-fit: cover; }
 .city-photo-shade {
-  background: linear-gradient(180deg, rgba(255, 254, 244, .98) 0, rgba(255, 254, 244, .92) 70px,
-    rgba(6, 27, 34, .68) 170px, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .8) 100%);
+  background: linear-gradient(180deg, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .8) 100%);
 }
 .container--photo {
   background-image: none;
@@ -336,8 +335,7 @@ const router = useRouter()
 @media (max-width: 767px) {
   .container--photo .hero-content { min-height: calc(100svh - 115px); padding-bottom: 20px; }
   .city-photo-shade {
-    background: linear-gradient(180deg, rgba(255, 254, 244, .98) 0, rgba(255, 254, 244, .92) 70px,
-      rgba(6, 27, 34, .72) 150px, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .85) 100%);
+    background: linear-gradient(180deg, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .85) 100%);
   }
 }
 </style>
