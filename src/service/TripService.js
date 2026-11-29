@@ -1,4 +1,5 @@
 import $api from "../plugins/axios";
+import { calendarTripRange, matchingCalendarOccurrence } from './tripDateService.js';
 
 export default {
     async createManyByDates(dates, parentId) {
@@ -9,6 +10,27 @@ export default {
     },
     async fetchTrips(cursor, lon, lat, query, start, end, type, tripRegion, locationRadius, location) {
         return $api.get(`/trips/get-all?cursor=${cursor}&lon=${lon}&lat=${lat}&query=${query}&start=${start}&end=${end}&type=${type}&tripRegion=${tripRegion}&locationRadius=${locationRadius}&location=${location}`)
+    },
+    async fetchTripsByCalendarDays(cursor, lon, lat, query, start, end, type, tripRegion, locationRadius, location) {
+        const range = calendarTripRange(start, end)
+        let page = Number(cursor)
+        while (true) {
+            const response = await this.fetchTrips(page, lon, lat, query,
+                range ? range.start : start, range ? range.end : end,
+                type, tripRegion, locationRadius, location)
+            page++
+            const data = range ? response.data.flatMap(trip => {
+                const occurrence = matchingCalendarOccurrence(trip, range)
+                return occurrence ? [{ ...trip, calendarOccurrence: {
+                    start: occurrence.start, end: occurrence.end, timezoneOffset: occurrence.timezoneOffset,
+                } }] : []
+            }) : response.data
+            // A broad server page can contain only adjacent calendar days.
+            // Continue until a real match or the raw pagination is exhausted.
+            if (!range || data.length || !response.data.length) {
+                return { ...response, data, nextCursor: page }
+            }
+        }
     },
     async fetchCatalogTrips(cursor, lon, lat, query = '', type = '') {
         return $api.get(`/catalog/get-all-catalog?cursor=${cursor}&lon=${lon}&lat=${lat}&query=${query}&type=${type}&tripRegion=${""}&locationRadius=${""}`)

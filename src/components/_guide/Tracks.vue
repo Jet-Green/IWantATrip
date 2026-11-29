@@ -17,7 +17,10 @@ const trackStore = useTracks()
 const isLoading = ref(false);
 const showMoreButton = ref(true);
 let page = 1;
-let tracksLength = 0;
+let reloadRequested = false
+const loadMoreError = ref(false)
+const loadError = ref('');
+const isLoadingMore = ref(false);
 
 const conditions = () => {
   const c = {}
@@ -31,9 +34,11 @@ const conditions = () => {
 }
 
 const loadTracks = async () => {
+  if (isLoading.value || isLoadingMore.value) { reloadRequested = true; return }
   isLoading.value = true;
+  loadMoreError.value = false;
+  loadError.value = "";
   page = 1;
-  tracksLength = 0;
   const filter = {
     search: trackStore.filter.search,
     type: trackStore.filter.type,
@@ -44,37 +49,41 @@ const loadTracks = async () => {
     conditions: conditions()
   };
   try {
-    await trackStore.getAll(1, filter);
+    const result = await trackStore.getAll(1, filter);
+    if (!result) throw new Error("Load failed");
     if (trackStore.tracks.length < 20) {
       showMoreButton.value = false;
     } else {
       showMoreButton.value = true;
     }
   } catch (error) {
-    console.error('Ошибка загрузки маршрутов:', error);
+    loadError.value = 'Не удалось загрузить маршруты. Попробуйте ещё раз.';
+    showMoreButton.value = false;
   } finally {
     isLoading.value = false;
+    if (reloadRequested) { reloadRequested = false; loadTracks() }
   }
 };
 
 const moreTracks = async () => {
-  page++;
-  const filter = {
-    search: trackStore.filter.search,
-    type: trackStore.filter.type,
-    isActive: true,
-    isModeration: true,
-    isRejected: false,
-    isHidden: false,
-    conditions: conditions()
-  };
-
-  let res = await trackStore.getAll(page, filter);
-
-  if (res.length == tracksLength) {
-    showMoreButton.value = false;
+  if (isLoading.value || isLoadingMore.value) return;
+  isLoadingMore.value = true;
+  loadMoreError.value = true
+  loadError.value = '';
+  try {
+    const previousLength = trackStore.tracks.length;
+    const res = await trackStore.getAll(page + 1, {
+      ...trackStore.filter, isActive: true, isModeration: true, isRejected: false, isHidden: false, conditions: conditions()
+    });
+    if (!res) throw new Error('Load failed');
+    page++;
+    showMoreButton.value = res.length - previousLength >= 20;
+  } catch {
+    loadError.value = 'Не удалось загрузить маршруты. Попробуйте ещё раз.';
+  } finally {
+    isLoadingMore.value = false;
+    if (reloadRequested) { reloadRequested = false; loadTracks() }
   }
-  tracksLength = res.length;
 };
 
 onMounted(async () => {
@@ -106,20 +115,23 @@ onMounted(async () => {
 
         <a-spin v-if="isLoading" size="large" style="display: flex; justify-content: center; margin: 40px 0;" />
 
-        <a-row v-else :gutter="[12, 16]">
+        <div v-if="loadError" role="alert" class="catalog-load-error">
+          <p>{{ loadError }}</p><a-button @click="loadMoreError ? moreTracks() : loadTracks()">Повторить</a-button>
+        </div>
+        <a-row v-if="!isLoading && (!loadError || loadMoreError)" :gutter="[12, 16]">
           <a-col :span="24" :sm="12" :lg="8" :xl="6" v-for="track of trackStore.tracks" :key="track._id">
             <TrackCard :track="track" @click="router.push(`/track?_id=${track._id}`)" :id="track._id" />
           </a-col>
         </a-row>
 
-        <a-row v-if="!trackStore.tracks.length && !isLoading">
+        <a-row v-if="!trackStore.tracks.length && !isLoading && !loadError">
           <a-col :span="24">
             <h3 style="text-align: center;">Маршруты не найдены!</h3>
           </a-col>
         </a-row>
 
         <div class="justify-center d-flex ma-16" @click="moreTracks()" v-if="showMoreButton && !isLoading">
-          <a-button>Ещё</a-button>
+          <a-button :loading="isLoadingMore">Ещё</a-button>
         </div>
       </a-col>
     </a-row>

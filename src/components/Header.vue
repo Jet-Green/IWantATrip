@@ -130,7 +130,7 @@ onMounted(() => {
               </span>
             </div>
             <a-modal :mask="false" v-model:open="selectLocationDialog" title="Местоположение" :footer="null"
-              :zIndex=999>
+              :z-index="1010">
               <a-select v-model:value="locationSearchRequest" style="width: 100%" @change="handleChange" show-search>
                 <a-select-option value="Ваш город">Ваш город</a-select-option>
                 <a-select-option v-for="(location, index) of locationStore.locations" :key="index"

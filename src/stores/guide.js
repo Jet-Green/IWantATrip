@@ -81,23 +81,19 @@ export const useGuide = defineStore('guide', {
             }
         },
         async getGuides(page, filter) {
-            if (page == 1) {
-                this.guides = [];
-            }
+            if (this.isFetching) return
+            this.isFetching = true
             try {
-                if (!this.isFetching) {
-                    this.isFetching = true
-                    let response = await GuideService.getGuides(
-                        page, filter
-                );
-                this.isFetching = false
-                
-                this.guides.push(...response.data);
-                this.guides = _.uniqBy(this.guides, '_id')
+                const response = await GuideService.getGuides(page, filter)
+                if (!Array.isArray(response.data)) throw new Error('Invalid guides response')
+                const previous = page == 1 ? [] : this.guides
+                this.guides = _.uniqBy([...previous, ...response.data], '_id')
                 return this.guides
-                }
             } catch (err) {
-                console.log(err);
+                console.log(err)
+                return undefined
+            } finally {
+                this.isFetching = false
             }
         },
         async getGuidesByUserId(page, query) {

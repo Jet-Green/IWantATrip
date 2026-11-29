@@ -16,27 +16,50 @@ let query = reactive({
   isHidden: false,
 })
 const backRoute = { name: 'Landing', hash: '#guide' };
-let guidesLength = 0
 let showMoreButton = ref(true)
 let page = 1
 let isLoading = ref(false)
 
+const isLoadingMore = ref(false)
+let reloadRequested = false
+const loadMoreError = ref(false)
+const loadError = ref('')
 let moreGuides = async () => {
-  page++
-  let res = await guideStore.getGuides(page, query)
-
-  if (res.length == guidesLength || res.length < 20) {
-    showMoreButton.value = false
+  if (isLoading.value || isLoadingMore.value) return
+  isLoadingMore.value = true
+  loadMoreError.value = true
+  loadError.value = ''
+  try {
+    const previousLength = guideStore.guides.length
+    const res = await guideStore.getGuides(page + 1, query)
+    if (!res) throw new Error('Load failed')
+    page++
+    showMoreButton.value = res.length - previousLength >= 20
+  } catch {
+    loadError.value = 'Не удалось загрузить гидов. Попробуйте ещё раз.'
+  } finally {
+    isLoadingMore.value = false
+    if (reloadRequested) { reloadRequested = false; refreshGuides() }
   }
-  guidesLength = res.length
-
 }
 let refreshGuides = async () => {
+  if (isLoading.value || isLoadingMore.value) { reloadRequested = true; return }
   isLoading.value = true
+  loadMoreError.value = false
+  loadError.value = ''
   Object.assign(query, guideStore.filter)
   page = 1
-  await guideStore.getGuides(page, query)
-  isLoading.value = false
+  try {
+    const result = await guideStore.getGuides(page, query)
+    if (!result) throw new Error('Load failed')
+    showMoreButton.value = result.length >= 20
+  } catch {
+    loadError.value = 'Не удалось загрузить гидов. Попробуйте ещё раз.'
+    showMoreButton.value = false
+  } finally {
+    isLoading.value = false
+    if (reloadRequested) { reloadRequested = false; refreshGuides() }
+  }
 }
 onMounted(async () => {
   await refreshGuides()
@@ -61,20 +84,23 @@ onMounted(async () => {
 
         <a-spin v-if="isLoading" size="large" style="display: flex; justify-content: center; margin: 40px 0;" />
 
-        <a-row v-else :gutter="[12, 16]">
+        <div v-if="loadError" role="alert">
+          <p>{{ loadError }}</p><a-button @click="loadMoreError ? moreGuides() : refreshGuides()">Повторить</a-button>
+        </div>
+        <a-row v-if="!isLoading && (!loadError || loadMoreError)" :gutter="[12, 16]">
           <a-col :span="24" :lg="6" v-for="guide in guideStore.guides" :key="guide._id">
             <GuideCard :id="guide._id" :guide="guide" withButton />
           </a-col>
         </a-row>
 
-        <a-row v-if="!guideStore.guides.length && !isLoading">
+        <a-row v-if="!guideStore.guides.length && !isLoading && !loadError">
           <a-col :span="24">
             <h3 style="text-align: center;">Гиды не найдены!</h3>
           </a-col>
         </a-row>
 
         <div class="d-flex justify-center ma-16" v-if="showMoreButton && !isLoading">
-          <a-button type="primary" @click="moreGuides" style="border-radius: 100px;">Загрузить еще</a-button>
+          <a-button type="primary" :loading="isLoadingMore" @click="moreGuides" style="border-radius: 100px;">Загрузить еще</a-button>
         </div>
 
       </a-col>
