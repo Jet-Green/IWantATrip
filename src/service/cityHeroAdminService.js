@@ -12,3 +12,15 @@ export async function resetCityHeroPhoto(id, revision) {
   const response = await $api.delete(`/location/city-hero/${encodeURIComponent(id)}`, { data: { revision } })
   return response.data
 }
+
+export async function fetchCityHeroHistory(id, before) {
+  const response = await $api.get(`/location/city-hero/${encodeURIComponent(id)}/history`, {
+    params: before ? { before } : {},
+  })
+  return response.data
+}
+
+export async function restoreCityHeroPhoto(id, revision, targetRevision) {
+  const response = await $api.post(`/location/city-hero/${encodeURIComponent(id)}/restore`, { revision, targetRevision })
+  return response.data
+}

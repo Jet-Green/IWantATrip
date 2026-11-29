@@ -5,7 +5,7 @@ import { Modal } from 'ant-design-vue'
 import CityHeroImage from '../CityHeroImage.vue'
 import LocationService from '../../service/LocationService'
 import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos'
-import { saveCityHeroPhoto, resetCityHeroPhoto } from '../../service/cityHeroAdminService'
+import { saveCityHeroPhoto, resetCityHeroPhoto, fetchCityHeroHistory, restoreCityHeroPhoto } from '../../service/cityHeroAdminService'
 
 const locations = ref([])
 const defaults = ref([])
@@ -17,6 +17,12 @@ const ready = ref(false)
 const conflict = ref(false)
 const error = ref('')
 const notice = ref('')
+const history = ref([])
+const historyLoading = ref(false)
+const historyError = ref('')
+const historyBefore = ref(null)
+const historyCurrentRevision = ref(null)
+let historyRequest = 0
 const selectedFile = ref(null)
 const fileInput = ref(null)
 const objectUrl = ref('')
@@ -87,6 +93,7 @@ async function load() {
     if (!locations.value.some(location => location._id === selectedId.value)) selectedId.value = locations.value[0]?._id || ''
     fillDraft()
     ready.value = true
+    loadHistory()
   } catch (err) {
     error.value = errorMessage(err, 'Не удалось загрузить редактор. Проверьте соединение и повторите загрузку.')
   } finally { loading.value = false }
@@ -97,7 +104,7 @@ function confirmDiscard(action) {
 }
 function selectLocation(id) {
   if (id === selectedId.value || busy.value) return
-  confirmDiscard(() => { selectedId.value = id; fillDraft(); error.value = ''; notice.value = '' })
+  confirmDiscard(() => { selectedId.value = id; fillDraft(); error.value = ''; notice.value = ''; loadHistory() })
 }
 function chooseFile(event) {
   const file = event.target.files?.[0]
@@ -150,6 +157,7 @@ async function save() {
     const saved = await saveCityHeroPhoto(selectedId.value, data, selectedFile.value)
     overrides.value = { ...overrides.value, [selectedId.value]: saved }
     fillDraft()
+    loadHistory()
     notice.value = 'Фон сохранён. Можно продолжить редактирование или выбрать другой город.'
   } catch (err) { error.value = errorMessage(err, 'Не удалось сохранить. Черновик и файл оставлены: проверьте соединение и повторите сохранение.') }
   finally { busy.value = false }
@@ -163,8 +171,102 @@ async function reset() {
     const result = await resetCityHeroPhoto(selectedId.value, overrides.value[selectedId.value]?.revision ?? null)
     overrides.value = { ...overrides.value, [selectedId.value]: result }
     fillDraft()
+    loadHistory()
     notice.value = currentPhoto.value ? 'Восстановлены исходное фото, авторство и кадрирование.' : 'Настройка удалена. У этого города нет исходного фото: на главной будет стандартный фон.'
   } catch (err) { error.value = errorMessage(err, 'Не удалось восстановить фон. Текущая версия оставлена. Повторите попытку.') }
+  finally { busy.value = false }
+}
+const historyDateFormatter = new Intl.DateTimeFormat('ru-RU', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+})
+const historyRows = computed(() => history.value.map(entry => {
+  const photo = resolveCityHeroPhoto(selectedId.value, defaults.value, {
+    [selectedId.value]: entry.revision === 'original' ? { deleted: true } : entry.state,
+  })
+  return {
+    ...entry,
+    photo,
+    label: versionLabel(entry),
+    time: versionTime(entry.createdAt),
+    active: isActiveVersion(entry),
+    title: photo?.title || (photo ? 'Исходная фотография' : 'Стандартный фон на главной'),
+  }
+}))
+function isActiveVersion(entry) {
+  return entry.revision === historyCurrentRevision.value ||
+    (entry.revision === 'original' && historyCurrentRevision.value === null)
+}
+function versionLabel(entry) {
+  return ({ save: 'Фон сохранён', reset: 'Возврат к исходному фону', restore: 'Версия восстановлена', legacy: 'Прежняя версия', original: 'Исходное состояние' })[entry.action] || 'Фон изменён'
+}
+function versionTime(value) {
+  if (!value) return ''
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? '' : historyDateFormatter.format(date)
+}
+async function loadHistory(append = false) {
+  const id = selectedId.value
+  const request = ++historyRequest
+  if (!append) {
+    history.value = []
+    historyBefore.value = null
+    historyCurrentRevision.value = overrides.value[id]?.revision ?? null
+  }
+  if (!id) return
+  historyLoading.value = true
+  historyError.value = ''
+  try {
+    const result = await fetchCityHeroHistory(id, append ? historyBefore.value : undefined)
+    if (request !== historyRequest || id !== selectedId.value) return
+    if (!Array.isArray(result.versions)) throw new Error('Invalid history')
+    const rows = append ? [...history.value, ...result.versions] : result.versions
+    const seen = new Set()
+    history.value = rows.filter(entry => {
+      if (seen.has(entry.revision)) return false
+      seen.add(entry.revision)
+      return true
+    })
+    historyBefore.value = result.nextBefore || null
+    historyCurrentRevision.value = result.currentRevision ?? null
+    if (!historyBefore.value && !history.value.some(entry => entry.revision === 'original')) {
+      history.value.push({ revision: 'original', action: 'original', state: { deleted: true } })
+    }
+    if ((overrides.value[id]?.revision ?? null) !== historyCurrentRevision.value) {
+      conflict.value = true
+      error.value = 'Фон изменился после загрузки редактора. Черновик оставлен на экране. Загрузите актуальную версию перед сохранением или восстановлением.'
+    }
+  } catch (err) {
+    if (request !== historyRequest || id !== selectedId.value) return
+    historyError.value = errorMessage(err, 'Не удалось загрузить историю. Повторите попытку.')
+  } finally {
+    if (request === historyRequest) historyLoading.value = false
+  }
+}
+function confirmRestore(entry) {
+  if (busy.value || conflict.value || isActiveVersion(entry)) return
+  const id = selectedId.value
+  Modal.confirm({
+    title: entry.revision === 'original' || entry.state?.deleted ? 'Вернуть исходный фон?' : 'Вернуть эту версию?',
+    content: dirty.value
+      ? 'Несохранённый черновик и выбранный файл будут потеряны. Восстановление появится в истории как новая версия.'
+      : 'Фото, авторство и кадрирование будут восстановлены. Это действие появится в истории как новая версия.',
+    okText: 'Вернуть версию', cancelText: 'Отмена',
+    onOk: () => { if (id === selectedId.value) return restoreVersion(entry) },
+  })
+}
+async function restoreVersion(entry) {
+  if (busy.value || conflict.value || !ready.value) return
+  busy.value = true
+  error.value = ''
+  notice.value = ''
+  try {
+    const saved = await restoreCityHeroPhoto(selectedId.value, overrides.value[selectedId.value]?.revision ?? null, entry.revision)
+    overrides.value = { ...overrides.value, [selectedId.value]: saved }
+    fillDraft()
+    loadHistory()
+    notice.value = 'Версия восстановлена. Фото, авторство и кадрирование обновлены.'
+  } catch (err) { error.value = errorMessage(err, 'Не удалось вернуть версию. Черновик оставлен на экране. Повторите попытку.') }
   finally { busy.value = false }
 }
 function beforeUnload(event) { if (dirty.value) { event.preventDefault(); event.returnValue = '' } }
@@ -174,7 +276,7 @@ onBeforeRouteLeave(() => {
   return new Promise(resolve => Modal.confirm({ title: 'Уйти без сохранения?', content: 'Изменения фона будут потеряны.', okText: 'Уйти', cancelText: 'Остаться', onOk: () => resolve(true), onCancel: () => resolve(false) }))
 })
 onMounted(() => { load(); window.addEventListener('beforeunload', beforeUnload) })
-onBeforeUnmount(() => { clearFile(); window.removeEventListener('beforeunload', beforeUnload) })
+onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListener('beforeunload', beforeUnload) })
 </script>
 
 <template>
@@ -407,7 +509,7 @@ onBeforeUnmount(() => { clearFile(); window.removeEventListener('beforeunload', 
             <a-popconfirm
               v-if="hasOverride"
               title="Восстановить исходный фон?"
-              description="Загруженное фото, кадрирование и правки авторства будут удалены."
+              description="Несохранённые правки будут потеряны. Исходный фон будет восстановлен новой версией."
               ok-text="Восстановить"
               cancel-text="Отмена"
               @confirm="reset"
@@ -418,6 +520,92 @@ onBeforeUnmount(() => { clearFile(); window.removeEventListener('beforeunload', 
               Загрузить актуальную версию
             </a-button>
           </div>
+          <section
+            class="history-section"
+            aria-labelledby="hero-history-title"
+            :aria-busy="historyLoading"
+          >
+            <div class="history-heading">
+              <h3 id="hero-history-title">История фона</h3>
+              <a-button
+                type="text"
+                size="small"
+                :disabled="busy || historyLoading"
+                @click="loadHistory()"
+              >
+                Обновить
+              </a-button>
+            </div>
+            <p class="muted">Фото, авторство и кадрирование каждой сохранённой версии.</p>
+            <a-alert
+              v-if="historyError"
+              type="error"
+              show-icon
+              :message="historyError"
+              class="feedback"
+              role="alert"
+            />
+            <a-button
+              v-if="historyError"
+              :disabled="historyLoading || busy"
+              @click="loadHistory(!!history.length)"
+            >
+              Повторить загрузку истории
+            </a-button>
+            <p v-if="historyLoading" class="muted" role="status">Загружаем историю…</p>
+            <ol v-if="historyRows.length" class="history-list">
+              <li
+                v-for="entry in historyRows"
+                :key="entry.revision"
+                :data-revision="entry.revision"
+                class="history-entry"
+              >
+                <div class="history-preview">
+                  <CityHeroImage
+                    v-if="entry.photo"
+                    :src="entry.photo.image_url"
+                    :crop="entry.photo.crop"
+                    :mobile-crop="entry.photo.mobile_crop"
+                    mode="desktop"
+                    loading="lazy"
+                    alt=""
+                  />
+                  <span v-else class="muted">Без фото</span>
+                </div>
+                <div class="history-details">
+                  <div class="history-title">
+                    <strong>{{ entry.label }}</strong>
+                    <span v-if="entry.active" class="history-active">Текущая</span>
+                  </div>
+                  <time v-if="entry.time" :datetime="entry.createdAt" class="muted">
+                    {{ entry.time }}
+                  </time>
+                  <p class="muted">{{ entry.title }}</p>
+                  <p v-if="entry.photo?.author" class="muted">{{ entry.photo.author }}</p>
+                </div>
+                <a-button
+                  size="small"
+                  class="history-restore"
+                  :disabled="busy || conflict || historyLoading || entry.active"
+                  :aria-label="`Вернуть версию: ${entry.label} ${entry.time}`"
+                  @click="confirmRestore(entry)"
+                >
+                  Вернуть
+                </a-button>
+              </li>
+            </ol>
+            <p v-else-if="!historyLoading && !historyError" class="muted">
+              Сохранённых версий пока нет.
+            </p>
+            <a-button
+              v-if="historyBefore && !historyError"
+              :loading="historyLoading"
+              :disabled="busy"
+              @click="loadHistory(true)"
+            >
+              Показать более ранние
+            </a-button>
+          </section>
         </div>
       </div>
     </a-spin>
@@ -640,6 +828,91 @@ h4 .muted {
   white-space: normal;
   height: auto;
   min-height: 42px;
+}
+.history-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #eee;
+}
+.history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.history-heading h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.history-section > p {
+  margin: 6px 0 12px;
+}
+.history-list {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.history-entry {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+.history-preview {
+  flex: 0 0 96px;
+  height: 58px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #f2f2f2;
+  display: grid;
+  place-items: center;
+}
+.history-preview > :deep(.photo-frame) {
+  width: 100%;
+  height: 100%;
+}
+.history-details {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.history-details p {
+  margin: 2px 0 0;
+}
+.history-active {
+  font-size: 11px;
+  font-weight: 400;
+  color: #526243;
+  background: #edf3e7;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+.history-restore {
+  flex-shrink: 0;
+}
+@media (max-width: 420px) {
+  .history-entry {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .history-preview {
+    flex-basis: 72px;
+    height: 48px;
+  }
+  .history-details {
+    flex-basis: calc(100% - 82px);
+  }
+  .history-restore {
+    margin-left: 82px;
+  }
 }
 @media (max-width: 1000px) {
   .crop-grid {

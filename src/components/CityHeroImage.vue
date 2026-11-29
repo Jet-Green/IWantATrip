@@ -8,6 +8,7 @@ const props = defineProps({
   mobileCrop: Object,
   mode: { type: String, default: 'auto' },
   alt: { type: String, default: '' },
+  loading: { type: String, default: 'eager' },
 })
 
 const framing = computed(() => {
@@ -24,7 +25,14 @@ const framing = computed(() => {
 
 <template>
   <div class="photo-frame" :class="`photo-frame--${mode}`" :style="framing">
-    <img :src="src" :alt="alt" draggable="false" @load="emit('load', $event)" @error="emit('error', $event)" />
+    <img
+      :src="src"
+      :alt="alt"
+      :loading="loading"
+      draggable="false"
+      @load="emit('load', $event)"
+      @error="emit('error', $event)"
+    />
   </div>
 </template>
 
