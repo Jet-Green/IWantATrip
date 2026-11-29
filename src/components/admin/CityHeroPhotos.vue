@@ -3,16 +3,19 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import { Modal } from 'ant-design-vue'
 import CityHeroImage from '../CityHeroImage.vue'
+import CityHeroVisibilityBulk from './CityHeroVisibilityBulk.vue'
 import LocationService from '../../service/LocationService'
 import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos'
-import { saveCityHeroPhoto, resetCityHeroPhoto, fetchCityHeroHistory, restoreCityHeroPhoto } from '../../service/cityHeroAdminService'
+import { saveCityHeroPhoto, resetCityHeroPhoto, fetchCityHeroHistory, restoreCityHeroPhoto, setCityHeroVisibility } from '../../service/cityHeroAdminService'
 
 const locations = ref([])
 const defaults = ref([])
 const overrides = ref({})
 const selectedId = ref('')
 const loading = ref(true)
-const busy = ref(false)
+const actionBusy = ref(false)
+const bulkBusy = ref(false)
+const busy = computed(() => actionBusy.value || bulkBusy.value)
 const ready = ref(false)
 const conflict = ref(false)
 const error = ref('')
@@ -45,11 +48,16 @@ const frames = [
 const currentLocation = computed(() => locations.value.find(location => location._id === selectedId.value))
 const currentPhoto = computed(() => resolveCityHeroPhoto(selectedId.value, defaults.value, overrides.value))
 const imageUrl = computed(() => objectUrl.value || currentPhoto.value?.image_url || '')
+const currentHidden = computed(() => overrides.value[selectedId.value]?.hidden === true)
 const hasOverride = computed(() => overrides.value[selectedId.value] && !overrides.value[selectedId.value].deleted)
 const dirty = computed(() => !!selectedFile.value || JSON.stringify(draft) !== baseline.value)
 const locationOptions = computed(() => locations.value.map(location => ({
   value: location._id,
-  status: overrides.value[location._id] && !overrides.value[location._id].deleted
+  hasPhoto: !!resolveCityHeroPhoto(location._id, defaults.value, overrides.value),
+  hidden: overrides.value[location._id]?.hidden === true,
+  stale: location._id === selectedId.value && conflict.value,
+  revision: overrides.value[location._id]?.revision ?? null,
+  status: overrides.value[location._id]?.hidden ? 'Скрыто с главной' : overrides.value[location._id] && !overrides.value[location._id].deleted
     ? 'Изменён'
     : resolveCityHeroPhoto(location._id, defaults.value, overrides.value) ? '' : 'Без фото',
   label: location.name === location.shortName
@@ -59,6 +67,49 @@ const locationOptions = computed(() => locations.value.map(location => ({
 const photoCount = computed(() => locations.value.filter(location =>
   resolveCityHeroPhoto(location._id, defaults.value, overrides.value)
 ).length)
+let bulkHistoryChanged = false
+function setBulkBusy(value) {
+  bulkBusy.value = value
+  if (!value && bulkHistoryChanged) {
+    bulkHistoryChanged = false
+    loadHistory()
+  }
+}
+function applyVisibility(id, saved) {
+  const next = { ...overrides.value }
+  if (saved) next[id] = saved
+  else delete next[id]
+  overrides.value = next
+  if (id === selectedId.value) {
+    if (bulkBusy.value) bulkHistoryChanged = true
+    else loadHistory()
+  }
+}
+function applyBulkRefresh(id, saved) {
+  const previousRevision = overrides.value[id]?.revision ?? null
+  const changed = previousRevision !== (saved?.revision ?? null)
+  applyVisibility(id, saved)
+  if (id !== selectedId.value || !changed) return
+  if (dirty.value || conflict.value) {
+    conflict.value = true
+    error.value = 'Фото изменено другим администратором. Черновик сохранён. Загрузите актуальную версию перед сохранением.'
+  } else {
+    fillDraft()
+  }
+}
+async function toggleVisibility() {
+  if (busy.value || conflict.value || !ready.value || !currentPhoto.value) return
+  const id = selectedId.value
+  const hidden = !currentHidden.value
+  actionBusy.value = true
+  error.value = ''; notice.value = ''
+  try {
+    const saved = await setCityHeroVisibility(id, hidden, overrides.value[id]?.revision ?? null)
+    applyVisibility(id, saved)
+    notice.value = hidden ? 'Фото убрано с главной.' : 'Фото снова показано на главной.'
+  } catch (err) { error.value = errorMessage(err, 'Не удалось изменить видимость. Черновик оставлен на экране. Повторите попытку.') }
+  finally { actionBusy.value = false }
+}
 function filterLocation(input, option) {
   return `${option.label} ${option.value}`.toLocaleLowerCase('ru').includes(input.trim().toLocaleLowerCase('ru'))
 }
@@ -149,7 +200,7 @@ async function save() {
   if (busy.value || conflict.value || !ready.value) return
   error.value = validate()
   if (error.value) return
-  busy.value = true
+  actionBusy.value = true
   notice.value = ''
   try {
     const data = Object.fromEntries(metadataFields.map(field => [field.key, draft[field.key].trim()]))
@@ -160,11 +211,11 @@ async function save() {
     loadHistory()
     notice.value = 'Фон сохранён. Можно продолжить редактирование или выбрать другой город.'
   } catch (err) { error.value = errorMessage(err, 'Не удалось сохранить. Черновик и файл оставлены: проверьте соединение и повторите сохранение.') }
-  finally { busy.value = false }
+  finally { actionBusy.value = false }
 }
 async function reset() {
   if (busy.value || conflict.value) return
-  busy.value = true
+  actionBusy.value = true
   error.value = ''
   notice.value = ''
   try {
@@ -174,7 +225,7 @@ async function reset() {
     loadHistory()
     notice.value = currentPhoto.value ? 'Восстановлены исходное фото, авторство и кадрирование.' : 'Настройка удалена. У этого города нет исходного фото: на главной будет стандартный фон.'
   } catch (err) { error.value = errorMessage(err, 'Не удалось восстановить фон. Текущая версия оставлена. Повторите попытку.') }
-  finally { busy.value = false }
+  finally { actionBusy.value = false }
 }
 const historyDateFormatter = new Intl.DateTimeFormat('ru-RU', {
   dateStyle: 'short',
@@ -198,7 +249,7 @@ function isActiveVersion(entry) {
     (entry.revision === 'original' && historyCurrentRevision.value === null)
 }
 function versionLabel(entry) {
-  return ({ save: 'Фон сохранён', reset: 'Возврат к исходному фону', restore: 'Версия восстановлена', legacy: 'Прежняя версия', original: 'Исходное состояние' })[entry.action] || 'Фон изменён'
+  return ({ hide: 'Фото убрано с главной', show: 'Фото показано на главной', save: 'Фон сохранён', reset: 'Возврат к исходному фону', restore: 'Версия восстановлена', legacy: 'Прежняя версия', original: 'Исходное состояние' })[entry.action] || 'Фон изменён'
 }
 function versionTime(value) {
   if (!value) return ''
@@ -248,16 +299,14 @@ function confirmRestore(entry) {
   const id = selectedId.value
   Modal.confirm({
     title: entry.revision === 'original' || entry.state?.deleted ? 'Вернуть исходный фон?' : 'Вернуть эту версию?',
-    content: dirty.value
-      ? 'Несохранённый черновик и выбранный файл будут потеряны. Восстановление появится в истории как новая версия.'
-      : 'Фото, авторство и кадрирование будут восстановлены. Это действие появится в истории как новая версия.',
+    content: `${dirty.value ? 'Несохранённый черновик и выбранный файл будут потеряны. ' : ''}Фото, авторство, кадрирование и видимость этой версии будут восстановлены. ${entry.state?.hidden ? 'Фото будет скрыто с главной.' : 'Фото будет показано на главной, если оно есть.'} Действие появится в истории как новая версия.`,
     okText: 'Вернуть версию', cancelText: 'Отмена',
     onOk: () => { if (id === selectedId.value) return restoreVersion(entry) },
   })
 }
 async function restoreVersion(entry) {
   if (busy.value || conflict.value || !ready.value) return
-  busy.value = true
+  actionBusy.value = true
   error.value = ''
   notice.value = ''
   try {
@@ -265,11 +314,11 @@ async function restoreVersion(entry) {
     overrides.value = { ...overrides.value, [selectedId.value]: saved }
     fillDraft()
     loadHistory()
-    notice.value = 'Версия восстановлена. Фото, авторство и кадрирование обновлены.'
+    notice.value = `Версия восстановлена. Фото, авторство, кадрирование и видимость обновлены. ${currentHidden.value ? 'Фото скрыто с главной.' : 'Фото доступно на главной, если оно есть.'}`
   } catch (err) { error.value = errorMessage(err, 'Не удалось вернуть версию. Черновик оставлен на экране. Повторите попытку.') }
-  finally { busy.value = false }
+  finally { actionBusy.value = false }
 }
-function beforeUnload(event) { if (dirty.value) { event.preventDefault(); event.returnValue = '' } }
+function beforeUnload(event) { if (dirty.value || busy.value) { event.preventDefault(); event.returnValue = '' } }
 onBeforeRouteLeave(() => {
   if (busy.value) return false
   if (!dirty.value) return true
@@ -302,6 +351,15 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
     <a-spin :spinning="loading">
       <div v-if="loading" class="loading-state" role="status">Загружаем города…</div>
       <div v-if="ready" class="editor-layout">
+        <div class="bulk-toolbar">
+          <CityHeroVisibilityBulk
+            :options="locationOptions"
+            :disabled="busy"
+            @busy="setBulkBusy"
+            @updated="applyVisibility"
+            @refreshed="applyBulkRefresh"
+          />
+        </div>
         <div class="location-toolbar">
           <div class="location-control">
             <label for="hero-city-search">Город или регион</label>
@@ -337,6 +395,11 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
           </a-button>
         </div>
         <div v-if="currentLocation" class="photo-form">
+          <div class="visibility-toolbar">
+            <a-tag :color="currentHidden ? 'orange' : 'green'" data-testid="hero-visibility-status">{{ currentHidden ? 'Фото скрыто с главной' : (currentPhoto ? 'Фото показано на главной' : 'На главной стандартный фон') }}</a-tag>
+            <a-button v-if="currentPhoto" data-testid="hero-visibility-toggle" :disabled="busy || conflict" @click="toggleVisibility">{{ currentHidden ? 'Показать на главной' : 'Убрать фото с главной' }}</a-button>
+            <span v-if="dirty" class="muted">Изменение видимости сохранит черновик на экране.</span>
+          </div>
           <div class="file-details">
             <span class="muted">JPEG, PNG, WebP · до 12 МБ и 40 Мп · без анимации</span>
             <span v-if="dirty" role="status" class="draft-status changed">Не сохранено</span>
@@ -509,7 +572,7 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
             <a-popconfirm
               v-if="hasOverride"
               title="Восстановить исходный фон?"
-              description="Несохранённые правки будут потеряны. Исходный фон будет восстановлен новой версией."
+              description="Несохранённые правки будут потеряны. Исходный фон будет восстановлен новой версией. Текущая видимость на главной сохранится."
               ok-text="Восстановить"
               cancel-text="Отмена"
               @confirm="reset"
@@ -536,7 +599,7 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
                 Обновить
               </a-button>
             </div>
-            <p class="muted">Фото, авторство и кадрирование каждой сохранённой версии.</p>
+            <p class="muted">Фото, авторство, кадрирование и видимость каждой сохранённой версии.</p>
             <a-alert
               v-if="historyError"
               type="error"
@@ -581,6 +644,7 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
                     {{ entry.time }}
                   </time>
                   <p class="muted">{{ entry.title }}</p>
+                  <p class="muted">{{ entry.state?.hidden ? 'Скрыто с главной' : 'Показано на главной, если есть фото' }}</p>
                   <p v-if="entry.photo?.author" class="muted">{{ entry.photo.author }}</p>
                 </div>
                 <a-button
@@ -641,6 +705,9 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
 .crop-panel {
   min-width: 0;
 }
+.bulk-toolbar { margin-bottom: 16px; }
+.visibility-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0; }
+.visibility-toolbar :deep(.ant-btn), .bulk-toolbar :deep(.ant-btn) { height: auto; min-height: 40px; white-space: normal; }
 .location-toolbar {
   display: flex;
   align-items: flex-end;

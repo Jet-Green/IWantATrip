@@ -24,3 +24,8 @@ export async function restoreCityHeroPhoto(id, revision, targetRevision) {
   const response = await $api.post(`/location/city-hero/${encodeURIComponent(id)}/restore`, { revision, targetRevision })
   return response.data
 }
+
+export async function setCityHeroVisibility(id, hidden, revision) {
+  const response = await $api.put(`/location/city-hero/${encodeURIComponent(id)}/visibility`, { hidden, revision })
+  return response.data
+}

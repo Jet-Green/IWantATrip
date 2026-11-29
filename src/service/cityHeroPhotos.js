@@ -34,15 +34,27 @@ async function readOverrides() {
 }
 
 // The editor needs the current revision before it can safely save changes.
-// The public page can still show a bundled image if the API is unavailable.
+// Public visibility is unknown if the overrides API is unavailable. Keep that
+// distinct from a successfully fetched empty map, which permits bundled photos.
 export async function fetchCityHeroPhotos({ allowPartial = false } = {}) {
   const defaultsRequest = readDefaults()
+  let overridesAvailable = true
   const overridesRequest = readOverrides()
   const [defaults, overrides] = await Promise.all([
     allowPartial ? defaultsRequest.catch(() => []) : defaultsRequest,
-    allowPartial ? overridesRequest.catch(() => ({})) : overridesRequest,
+    allowPartial ? overridesRequest.catch(() => {
+      overridesAvailable = false
+      return {}
+    }) : overridesRequest,
   ])
-  return { defaults, overrides }
+  return { defaults, overrides, overridesAvailable }
+}
+
+// Admin previews resolve the underlying photo even while it is hidden. Only
+// the public page applies visibility, including hidden reset tombstones.
+export function resolvePublicCityHeroPhoto(id, { defaults, overrides, overridesAvailable = true }) {
+  if (!overridesAvailable || overrides[id]?.hidden === true) return null
+  return resolveCityHeroPhoto(id, defaults, overrides)
 }
 
 export function resolveCityHeroPhoto(id, defaults, overrides) {

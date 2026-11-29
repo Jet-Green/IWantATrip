@@ -48,7 +48,7 @@ test('uploaded absolute HTTPS, legacy paths, reset, metadata-only and historical
   assert.equal(resolve('city-without-photo', defaults, { 'city-without-photo': uploaded }).image_url, uploaded.image_url)
 })
 
-test('manifest is local in production; public API failure leaves defaults available', async () => {
+test('manifest is local in production; API failure marks public visibility unknown', async () => {
   const { fetchCityHeroPhotos } = await service({ PROD: true })
   const originalFetch = globalThis.fetch
   const requests = []
@@ -58,8 +58,47 @@ test('manifest is local in production; public API failure leaves defaults availa
     throw Error('Isolated API failure')
   }
   try {
-    assert.deepEqual(await fetchCityHeroPhotos({ allowPartial: true }), { defaults, overrides: {} })
+    assert.deepEqual(await fetchCityHeroPhotos({ allowPartial: true }), { defaults, overrides: {}, overridesAvailable: false })
     assert.deepEqual(requests, ['/city-hero/manifest.json', 'https://api.example.test/api/location/city-hero'])
     await assert.rejects(fetchCityHeroPhotos(), /Isolated API failure/)
+  } finally { globalThis.fetch = originalFetch }
+})
+
+test('public visibility is separate from underlying admin photos, including reset tombstones', async () => {
+  const { resolveCityHeroPhoto: resolve, resolvePublicCityHeroPhoto: publicPhoto } = await service()
+  const uploaded = { ...bundled, image_url: 'https://example.test/upload.webp' }
+  for (const saved of [{ hidden: true }, { ...uploaded, hidden: true }, { deleted: true, hidden: true }]) {
+    const overrides = { [id]: saved }
+    assert.ok(resolve(id, defaults, overrides))
+    assert.equal(publicPhoto(id, { defaults, overrides }), null)
+  }
+  assert.ok(publicPhoto(id, { defaults, overrides: { [id]: { hidden: false } } }))
+  assert.ok(publicPhoto(id, { defaults, overrides: { [id]: { deleted: true, hidden: false } } }))
+  assert.ok(publicPhoto(id, { defaults, overrides: {} }))
+  assert.equal(publicPhoto(id, { defaults, overrides: {}, overridesAvailable: false }), null)
+  assert.equal(publicPhoto(null, { defaults, overrides: {} }), null)
+  assert.equal(publicPhoto('unknown', { defaults, overrides: {} }), null)
+  // Visibility belongs to the selected ID, even where multiple IDs share a file.
+  assert.ok(publicPhoto(id, { defaults, overrides: { other: { hidden: true } } }))
+})
+
+test('partial manifest failure keeps uploaded photos; malformed overrides fail closed', async () => {
+  const { fetchCityHeroPhotos, resolvePublicCityHeroPhoto: resolve } = await service()
+  const uploaded = { ...bundled, image_url: 'https://example.test/upload.webp' }
+  const originalFetch = globalThis.fetch
+  try {
+    globalThis.fetch = async url => {
+      if (url === '/city-hero/manifest.json') throw Error('Manifest offline')
+      return { ok: true, json: async () => ({ [id]: uploaded }) }
+    }
+    const partial = await fetchCityHeroPhotos({ allowPartial: true })
+    assert.deepEqual(partial.defaults, [])
+    assert.equal(partial.overridesAvailable, true)
+    assert.equal(resolve(id, partial).image_url, uploaded.image_url)
+    for (const invalid of [null, [], 'invalid']) {
+      globalThis.fetch = async url => ({ ok: true, json: async () => url === '/city-hero/manifest.json' ? defaults : invalid })
+      const photos = await fetchCityHeroPhotos({ allowPartial: true })
+      assert.equal(resolve(id, photos), null)
+    }
   } finally { globalThis.fetch = originalFetch }
 })
