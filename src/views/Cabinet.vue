@@ -282,6 +282,7 @@ onMounted(async () => {
             </a-sub-menu>
             <a-menu-item key="/cabinet/orders">Заказы</a-menu-item>
             <a-menu-item v-if="isAdmin" key="/cabinet/interface">Интерфейс</a-menu-item>
+            <a-menu-item v-if="isAdmin" key="/cabinet/city-hero">Фоны городов</a-menu-item>
             <a-sub-menu key="sub02">
 
               <template #title>

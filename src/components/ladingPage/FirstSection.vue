@@ -1,11 +1,41 @@
 <script setup>
 import { useRouter } from 'vue-router';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useLocations } from '../../stores/locations';
+import CityHeroImage from '../CityHeroImage.vue';
+import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos';
+
+const locations = useLocations()
+const photos = ref({ defaults: [], overrides: {} })
+const loadedPhoto = ref(null)
+const showCredit = ref(false)
+const selectedPhoto = computed(() =>
+  resolveCityHeroPhoto(locations.location?._id, photos.value.defaults, photos.value.overrides)
+)
+
+onMounted(async () => {
+  photos.value = await fetchCityHeroPhotos({ allowPartial: true })
+})
+
+watch(selectedPhoto, (photo, previous, onCleanup) => {
+  showCredit.value = false
+  loadedPhoto.value = null
+  if (!photo) return
+  let current = true
+  const image = new Image()
+  image.onload = () => { if (current) loadedPhoto.value = photo }
+  image.src = photo.image_url
+  onCleanup(() => { current = false; image.onload = null })
+}, { immediate: true })
 
 const router = useRouter()
 </script>
 <template>
-  <div class="container">
-    <a-row style="height: 100vh;" type="flex" justify="center" align="center">
+  <div class="container" :class="{ 'container--photo': loadedPhoto }">
+    <CityHeroImage v-if="loadedPhoto" class="city-photo" :src="loadedPhoto.image_url"
+      :crop="loadedPhoto.crop" :mobile-crop="loadedPhoto.mobile_crop" />
+    <div v-if="loadedPhoto" class="city-photo-shade" aria-hidden="true"></div>
+    <a-row class="hero-content" type="flex" justify="center" align="center">
       <a-col :span="22" class="d-flex align-center">
         <h1 class="big-text">Выбирайте город<br>
           и планируйте путешествие<br>
@@ -71,11 +101,25 @@ const router = useRouter()
         </a-row>
       </a-col>
     </a-row>
-
+    <div v-if="loadedPhoto" class="photo-credit">
+      Фото: <a :href="loadedPhoto.author_url || loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a>
+      · <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>
+      · <button type="button" class="credit-details" @click="showCredit = true">О снимке</button>
+      <a-modal v-model:open="showCredit" title="О снимке" :footer="null">
+        <p><a :href="loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.title || 'Исходная фотография' }}</a></p>
+        <p>Фото: <a :href="loadedPhoto.author_url || loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a></p>
+        <p>Условия использования — <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>.</p>
+        <p>Формат версии для сайта — WebP. Кадр адаптирован к размеру экрана.</p>
+        <p v-if="loadedPhoto.rights_note" class="credit-note">{{ loadedPhoto.rights_note }}</p>
+        <a :href="loadedPhoto.image_url" target="_blank" rel="noopener noreferrer">Открыть фотографию сайта</a>
+      </a-modal>
+    </div>
   </div>
 </template>
 <style scoped lang="scss">
 .container {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   background-color: #63BED8;
   border-bottom-right-radius: 70px;
@@ -266,5 +310,37 @@ const router = useRouter()
   height: clamp(5.625rem, 2.642rem + 8.5227vw, 9.375rem);
   right: 10%;
   top: calc(-10% - clamp(5.625rem, 2.642rem + 8.5227vw, 9.375rem));
+}
+</style>
+<style scoped lang="scss">
+.hero-content { height: 100vh; position: relative; z-index: 1; }
+.city-photo, .city-photo-shade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: inherit; pointer-events: none;
+}
+
+.city-photo-shade {
+  background: linear-gradient(180deg, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .8) 100%);
+}
+.container--photo {
+  background-image: none;
+  .ship-icon, .double-tree-icon { display: none; }
+  .hero-content { height: auto; min-height: calc(100svh - 80px); padding-bottom: 30px; }
+  .big-text { text-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+  .quick-action-card { background-color: rgba(255, 255, 255, .94); }
+}
+.photo-credit {
+  position: relative; z-index: 1; padding: 12px 5% 24px;
+  color: #fff; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere;
+  .credit-details { background: transparent; border: 0; padding: 0; font: inherit; text-transform: none; cursor: pointer; }
+  a, .credit-details { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible, .credit-details:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+}
+.credit-note { white-space: pre-line; }
+@media (max-width: 767px) {
+  .container--photo .hero-content { min-height: calc(100svh - 115px); padding-bottom: 20px; }
+  .city-photo-shade {
+    background: linear-gradient(180deg, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .85) 100%);
+  }
 }
 </style>
