@@ -1,11 +1,44 @@
 <script setup>
 import { useRouter } from 'vue-router';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useLocations } from '../../stores/locations';
+
+const locations = useLocations()
+const manifest = ref([])
+const loadedPhoto = ref(null)
+const photoUrl = photo => `${import.meta.env.BASE_URL}city-hero/${photo.file}`
+const selectedPhoto = computed(() => manifest.value.find(photo =>
+  photo.city_ids?.includes(locations.location?._id) && photo.file &&
+  photo.author && photo.license && photo.license_url && photo.source_page
+))
+
+onMounted(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.BASE_URL}city-hero/manifest.json`)
+    if (!response.ok) return
+    const data = await response.json()
+    if (Array.isArray(data)) manifest.value = data
+  } catch { /* Keep the original background if the manifest is unavailable. */ }
+})
+
+watch(selectedPhoto, (photo, previous, onCleanup) => {
+  loadedPhoto.value = null
+  if (!photo) return
+  let current = true
+  const image = new Image()
+  image.onload = () => { if (current) loadedPhoto.value = photo }
+  image.src = photoUrl(photo)
+  onCleanup(() => { current = false; image.onload = null })
+}, { immediate: true })
 
 const router = useRouter()
 </script>
 <template>
-  <div class="container">
-    <a-row style="height: 100vh;" type="flex" justify="center" align="center">
+  <div class="container" :class="{ 'container--photo': loadedPhoto }">
+    <img v-if="loadedPhoto" class="city-photo" :src="photoUrl(loadedPhoto)" alt=""
+      :style="{ objectPosition: loadedPhoto.css_object_position || '50% 50%' }" />
+    <div v-if="loadedPhoto" class="city-photo-shade" aria-hidden="true"></div>
+    <a-row class="hero-content" type="flex" justify="center" align="center">
       <a-col :span="22" class="d-flex align-center">
         <h1 class="big-text">Выбирайте город<br>
           и планируйте путешествие<br>
@@ -71,11 +104,19 @@ const router = useRouter()
         </a-row>
       </a-col>
     </a-row>
-
+    <div v-if="loadedPhoto" class="photo-credit">
+      Фото: <a :href="loadedPhoto.source_page" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.title || loadedPhoto.city }}</a> —
+      <a v-if="loadedPhoto.author_url" :href="loadedPhoto.author_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.author }}</a><span v-else>{{ loadedPhoto.author }}</span>
+      / Wikimedia Commons · <a :href="loadedPhoto.license_url" target="_blank" rel="noopener noreferrer">{{ loadedPhoto.license }}</a>.
+      Уменьшено, WebP; кадрирование при отображении.
+      <a :href="photoUrl(loadedPhoto)" target="_blank" rel="noopener noreferrer">Файл фото</a>
+    </div>
   </div>
 </template>
 <style scoped lang="scss">
 .container {
+  position: relative;
+  isolation: isolate;
   min-height: 100vh;
   background-color: #63BED8;
   border-bottom-right-radius: 70px;
@@ -266,5 +307,37 @@ const router = useRouter()
   height: clamp(5.625rem, 2.642rem + 8.5227vw, 9.375rem);
   right: 10%;
   top: calc(-10% - clamp(5.625rem, 2.642rem + 8.5227vw, 9.375rem));
+}
+</style>
+<style scoped lang="scss">
+.hero-content { height: 100vh; position: relative; z-index: 1; }
+.city-photo, .city-photo-shade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  border-radius: inherit; pointer-events: none;
+}
+.city-photo { object-fit: cover; }
+.city-photo-shade {
+  background: linear-gradient(180deg, rgba(255, 254, 244, .98) 0, rgba(255, 254, 244, .92) 70px,
+    rgba(6, 27, 34, .68) 170px, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .8) 100%);
+}
+.container--photo {
+  background-image: none;
+  .ship-icon, .double-tree-icon { display: none; }
+  .hero-content { height: auto; min-height: calc(100svh - 80px); padding-bottom: 30px; }
+  .big-text { text-shadow: 0 2px 10px rgba(0, 0, 0, .3); }
+  .quick-action-card { background-color: rgba(255, 255, 255, .94); }
+}
+.photo-credit {
+  position: relative; z-index: 1; padding: 12px 5% 24px;
+  color: #fff; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere;
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+}
+@media (max-width: 767px) {
+  .container--photo .hero-content { min-height: calc(100svh - 115px); padding-bottom: 20px; }
+  .city-photo-shade {
+    background: linear-gradient(180deg, rgba(255, 254, 244, .98) 0, rgba(255, 254, 244, .92) 70px,
+      rgba(6, 27, 34, .72) 150px, rgba(6, 27, 34, .62) 65%, rgba(6, 27, 34, .85) 100%);
+  }
 }
 </style>

@@ -39,7 +39,8 @@ let navBtns = ref([
   { name: "Экскурсии", url: "/excursions", isActive: false },
 ])
 
-let locationSearchRequest = ref("Ваш город")
+let locationSearchRequest = ref("")
+const selectedLocationName = computed(() => locationStore.location?.shortName || "Ваш город")
 
 function toComponentFromMenu(routName) {
   router.isReady().then(() => {
@@ -52,41 +53,22 @@ let drawerWidth = computed(() => {
   return sm.value ? "100%" : "30%"
 })
 const handleChange = async () => {
-  if (locationSearchRequest.value == "Ваш город") {
-    locationStore.resetLocation()
-    tripStore.cursor = 1
-    tripStore.trips = []
-    selectLocationDialog.value = false
-    await tripStore.fetchTrips()
-
-    tripStore.catalogCursor = 1
-    tripStore.catalog = []
-
-    await tripStore.fetchCatalogTrips()
-    await companionStore.fetchCompanions()
-  } else {
-    for (let loc of locationStore.locations) {
-      if (loc.shortName == locationSearchRequest.value) {
-        // start pagination again to update location
-
-        tripStore.cursor = 1
-        tripStore.trips = []
-
-        locationStore.setLocation(loc)
-        selectLocationDialog.value = false
-        await tripStore.fetchTrips()
-
-        tripStore.catalogCursor = 1
-        tripStore.catalog = []
-
-        await tripStore.fetchCatalogTrips()
-        await companionStore.fetchCompanions()
-
-        break
-      }
-    }
-  }
+  const location = locationStore.locations.find(loc => loc._id === locationSearchRequest.value)
+  if (location) await locationStore.setLocation(location)
+  else await locationStore.resetLocation()
+  selectLocationDialog.value = false
+  tripStore.cursor = 1
+  tripStore.trips = []
+  await tripStore.fetchTrips()
+  tripStore.catalogCursor = 1
+  tripStore.catalog = []
+  await tripStore.fetchCatalogTrips()
+  await companionStore.fetchCompanions()
 }
+
+watch(() => locationStore.location?._id, id => {
+  locationSearchRequest.value = id || ""
+}, { immediate: true })
 
 watch(
   () => route.path,
@@ -101,7 +83,7 @@ watch(
 onMounted(() => {
   if (localStorage.getItem("location")) {
     try {
-      locationSearchRequest.value = JSON.parse(localStorage.getItem("location")).shortName
+      locationSearchRequest.value = JSON.parse(localStorage.getItem("location"))?._id || ""
       tripStore.location = JSON.parse(localStorage.getItem("location"))
     } catch (error) {
       localStorage.removeItem("location")
@@ -122,19 +104,20 @@ onMounted(() => {
           </a-col>
 
           <a-col class="top_menu">
-            <div ref="locationBar" class="location" @click="selectLocationDialog = !selectLocationDialog"
-              style="cursor: pointer; font-weight: bold">
+            <button type="button" ref="locationBar" class="location" @click="selectLocationDialog = !selectLocationDialog"
+              aria-haspopup="dialog" :aria-expanded="selectLocationDialog"
+              style="cursor: pointer; border: 0; font-family: inherit; font-weight: bold">
               <span class="mdi mdi-map-marker-outline"></span>
               <span>
-                {{ locationSearchRequest ? locationSearchRequest : "Ваш город" }}
+                {{ selectedLocationName }}
               </span>
-            </div>
+            </button>
             <a-modal :mask="false" v-model:open="selectLocationDialog" title="Местоположение" :footer="null"
               :z-index="1010">
-              <a-select v-model:value="locationSearchRequest" style="width: 100%" @change="handleChange" show-search>
-                <a-select-option value="Ваш город">Ваш город</a-select-option>
-                <a-select-option v-for="(location, index) of locationStore.locations" :key="index"
-                  :value="location.shortName">{{ location.name }}</a-select-option>
+              <a-select aria-label="Выберите город" option-filter-prop="label" v-model:value="locationSearchRequest" style="width: 100%" @change="handleChange" show-search>
+                <a-select-option value="" label="Ваш город">Ваш город</a-select-option>
+                <a-select-option v-for="location of locationStore.locations" :key="location._id"
+                  :value="location._id" :label="location.name">{{ location.name }}</a-select-option>
               </a-select>
             </a-modal>
           </a-col>
@@ -202,7 +185,7 @@ onMounted(() => {
         </div>
         <div class="guide">
           <!-- <h4 class="rotated-text">Гид по городу <br> <span>
-            {{ locationSearchRequest ? locationSearchRequest : "Ваш город" }}
+            {{ selectedLocationName }}
           </span></h4> -->
 
           <router-link :to="{ name: 'RentalCatalog' }" class="route guide-link guide-link--rental ma-8" @click="visibleDrawer = false"><img src="../assets/images/rental-mark.svg" alt="" width="26" height="26" />Аренда инвентаря</router-link>
@@ -245,7 +228,7 @@ onMounted(() => {
 
 .location {
   background-color: #ff6600;
-  color: white;
+  color: #152028;
   border-radius: 60px;
   // height: 100%;
   display: flex;

@@ -1,0 +1,1526 @@
+{
+  "verified_on": "2026-11-29",
+  "photos": [
+    {
+      "city_ids": [
+        "65142cc97311e4b7d25efdba"
+      ],
+      "city": "Агрыз",
+      "image": "65142cc97311e4b7d25efdba-24fe54b91b.webp",
+      "webp_sha256": "24fe54b91b8a9ed7dd0814a7e1af160aff716484a85f2b42e05d986968de8ef3",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Agryz_town,_Republic_of_Tatarstan,_Russia._Train_station_hall._Main_view.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1275292314",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/31/Agryz_town%2C_Republic_of_Tatarstan%2C_Russia._Train_station_hall._Main_view.jpg",
+      "original_sha1": "aba15f4294d7e5338798a5ca7d078f41782d4bc4",
+      "original_size": [
+        2592,
+        1944
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Александр Корчик",
+      "source_attribution": "",
+      "published_credit": "Александр Корчик",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "66ead96114502db3e421b6a8"
+      ],
+      "city": "Алнаши",
+      "image": "66ead96114502db3e421b6a8-a0a5890c3a.webp",
+      "webp_sha256": "a0a5890c3abac542482262c3d97bcb98c881d62ae41cdb4a1d61f166e7cf8321",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Alnashi_centre.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1132182545",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/02/Alnashi_centre.jpg",
+      "original_sha1": "686c36b8fe05562cd40df4693fc4c1f9456496ee",
+      "original_size": [
+        4000,
+        3000
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Skvodo",
+      "source_attribution": "",
+      "published_credit": "Skvodo",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b9160f2d67e6030e8f2374"
+      ],
+      "city": "Ангарск",
+      "image": "68b9160f2d67e6030e8f2374-808b5f3566.webp",
+      "webp_sha256": "808b5f3566ba81ac01987be9c73454a737d532c88a277ac41f19a538a9b86556",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Embankment_in_Angarsk,_Kitoi_river.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1221512603",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/99/Embankment_in_Angarsk%2C_Kitoi_river.jpg",
+      "original_sha1": "297978d03d5e1c8187a844c855ac3ddc59cea520",
+      "original_size": [
+        5152,
+        3864
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Andrijko Z.",
+      "source_attribution": "",
+      "published_credit": "Andrijko Z.",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "69c78fbb581eb04d490a49cb"
+      ],
+      "city": "Апатиты",
+      "image": "69c78fbb581eb04d490a49cb-ac3fd61527.webp",
+      "webp_sha256": "ac3fd61527d03c55c7c8ad88f4312772888413db9fefcdaa870682bf30ff50b8",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Apatity_and_Khibiny_mountains.JPG",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1090645592",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/97/Apatity_and_Khibiny_mountains.JPG",
+      "original_sha1": "afd432aa23e934f9c0daf92c45b35e6716f99449",
+      "original_size": [
+        3008,
+        2000
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Skvodo",
+      "source_attribution": "",
+      "published_credit": "Skvodo",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91ed02d67e6030e8f2a19"
+      ],
+      "city": "Балаково",
+      "image": "68b91ed02d67e6030e8f2a19-5bcd957497.webp",
+      "webp_sha256": "5bcd9574976b9bb85a42d6fcf15549d3fd439403b0a359ee6745a4bbd4664a25",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D1%81%D0%BE%D0%B1%D0%BD%D1%8F%D0%BA_%D0%9F.%D0%9C._%D0%9C%D0%B0%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%D0%B0.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1248663596",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/06/%D0%9E%D1%81%D0%BE%D0%B1%D0%BD%D1%8F%D0%BA_%D0%9F.%D0%9C._%D0%9C%D0%B0%D0%BB%D1%8C%D1%86%D0%B5%D0%B2%D0%B0.jpg",
+      "original_sha1": "0557f45c2ab8f7abbdd6349e9e4300f25baca05a",
+      "original_size": [
+        3714,
+        2096
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vladok1n",
+      "source_attribution": "",
+      "published_credit": "Vladok1n",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "647ee29cdd58b7450dddd92b"
+      ],
+      "city": "Балезино",
+      "image": "647ee29cdd58b7450dddd92b-62e6da5aa1.webp",
+      "webp_sha256": "62e6da5aa15d36532500bf58550497a5bb797b11637af26bb8753b3ffa3b32aa",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%91%D0%B0%D0%BB%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1274967503",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f6/%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%91%D0%B0%D0%BB%D0%B5%D0%B7%D0%B8%D0%BD%D0%BE.jpg",
+      "original_sha1": "e1b56fbd37c2f698bdb7b9070f94692e238b3660",
+      "original_size": [
+        3648,
+        2736
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Gavrilov S.A.",
+      "source_attribution": "",
+      "published_credit": "Gavrilov S.A.",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a845ad17c09b26049dc666e"
+      ],
+      "city": "Валдай",
+      "image": "6a845ad17c09b26049dc666e-74d5ac1dc4.webp",
+      "webp_sha256": "74d5ac1dc4a3a2a4d24c813041ee96be76445b8621b1a44000d02da2f1f13d3f",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Trinity_Church,_Valday_2024-03_1710258391.tif",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1088887497",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Trinity_Church%2C_Valday_2024-03_1710258391.tif",
+      "original_sha1": "ebd8fece831835f14c89d41b150f7e65e1a00346",
+      "original_size": [
+        4256,
+        2832
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Artyom Svetlov",
+      "source_attribution": "Artem Svetlov",
+      "published_credit": "Artem Svetlov",
+      "terms": "CC BY 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6727093331a238de0845073d"
+      ],
+      "city": "Владивосток",
+      "image": "6727093331a238de0845073d-892e94d053.webp",
+      "webp_sha256": "892e94d053b0ca07beafe0b341975ebec100db298790fb7d78f8e3822c3dae66",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Views_of_Vladivostok_(October_2024)-0_3.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1046091385",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Views_of_Vladivostok_%28October_2024%29-0_3.jpg",
+      "original_sha1": "dc4b59c29a749a2013cff9dc666819bd70b0bc8d",
+      "original_size": [
+        5960,
+        2913
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "674d5aee0d933dda119d742a"
+      ],
+      "city": "Волгоград",
+      "image": "674d5aee0d933dda119d742a-efc886cafd.webp",
+      "webp_sha256": "efc886cafd92efdd8d531d44627addce5507598bb283b27219fee5d7b0bb756b",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Volgograd._The_central_embankment_P8060207_2200.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1160801000",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Volgograd._The_central_embankment_P8060207_2200.jpg",
+      "original_sha1": "a3ed1c5aa99f9bbaf9c02479319f95ed967e1253",
+      "original_size": [
+        3740,
+        2200
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Alexxx1979",
+      "source_attribution": "",
+      "published_credit": "Alexxx1979",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91e772d67e6030e8f2a11"
+      ],
+      "city": "Волгодонск",
+      "image": "68b91e772d67e6030e8f2a11-fdc6b11b00.webp",
+      "webp_sha256": "fdc6b11b00547e4f5825b822d3524dab3d9f207c0eece631730b1ac598078c24",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Walkway_in_Volgodonsk.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1303403709",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Walkway_in_Volgodonsk.jpg",
+      "original_sha1": "233b5854156ec965fd5d01bd8474503a3323602d",
+      "original_size": [
+        3840,
+        2160
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Nakonana",
+      "source_attribution": "",
+      "published_credit": "Nakonana",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "670a7973c33bf78cda78b4aa"
+      ],
+      "city": "Воткинск",
+      "image": "670a7973c33bf78cda78b4aa-29419c019b.webp",
+      "webp_sha256": "29419c019bb9e7818738a69a997b5f3c41995b65cb20689d07d4f72ff853724a",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Embankment_of_the_Votkinsk_Pond-1.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1228474737",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/51/Embankment_of_the_Votkinsk_Pond-1.jpg",
+      "original_sha1": "58887f9be11b1209eb96b2861994ad29cf6410e3",
+      "original_size": [
+        5505,
+        2347
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "678f8c02d9e292ffa359625a"
+      ],
+      "city": "Вятские Поляны",
+      "image": "678f8c02d9e292ffa359625a-79aec9d4b7.webp",
+      "webp_sha256": "79aec9d4b729d3358cf188f10c513491f544b1d44e2383f41503d63a92d25ca1",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B2_%D0%92%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%9F%D0%BE%D0%BB%D1%8F%D0%BD%D0%B0%D1%85.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1135256837",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f0/%D0%90%D1%80%D1%85%D0%B0%D0%BD%D0%B3%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B0%D1%8F_%D1%86%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%B2_%D0%92%D1%8F%D1%82%D1%81%D0%BA%D0%B8%D1%85_%D0%9F%D0%BE%D0%BB%D1%8F%D0%BD%D0%B0%D1%85.jpg",
+      "original_sha1": "6474e8f8788fbd43583221be7d8b74ff90c42c7d",
+      "original_size": [
+        3708,
+        2732
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Ele-chudinovsk",
+      "source_attribution": "",
+      "published_credit": "Ele-chudinovsk",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "647e172a77258dd13d58e16f"
+      ],
+      "city": "Глазов",
+      "image": "647e172a77258dd13d58e16f-caa75ef224.webp",
+      "webp_sha256": "caa75ef2245f76dddd06b6bf727524b695c408d69dc3c7799343697fccebd4ee",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Cheptsa_River_in_Glazov-8.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1121923775",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/85/Cheptsa_River_in_Glazov-8.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5977,
+        2750
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "66f07eae8dcf42e87129bfe1"
+      ],
+      "city": "Горно-Алтайск",
+      "image": "66f07eae8dcf42e87129bfe1-cc744c4341.webp",
+      "webp_sha256": "cc744c4341c62ca2048226c3da93050cc3baec27704d1f1b343dd1a129190bf9",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Gorno-Altaysk_Center_0665.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1176427320",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/75/Gorno-Altaysk_Center_0665.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5464,
+        3640
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Ludvig14",
+      "source_attribution": "",
+      "published_credit": "Ludvig14",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6707887422ca1c0045c4e29d"
+      ],
+      "city": "Грозный",
+      "image": "6707887422ca1c0045c4e29d-95c8b98ca3.webp",
+      "webp_sha256": "95c8b98ca3814155f63ff20741308d69dcafc66e55a62c92506c51a9ba9a94d2",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9_%D0%A1%D0%B8%D1%82%D0%B8_-_panoramio.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1234348639",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c3/%D0%93%D1%80%D0%BE%D0%B7%D0%BD%D1%8B%D0%B9_%D0%A1%D0%B8%D1%82%D0%B8_-_panoramio.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2048,
+        1367
+      ],
+      "source_credit": "https://web.archive.org/web/20161102080416/http://www.panoramio.com/photo/122598193",
+      "source_artist": "Alexey Bartenyev (Ал…",
+      "source_attribution": "Alexey Bartenyev (Ал…",
+      "published_credit": "Alexey Bartenyev (Ал…",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "675960440d933dda119fd720"
+      ],
+      "city": "Дебёсы",
+      "image": "675960440d933dda119fd720-90163fbd7e.webp",
+      "webp_sha256": "90163fbd7efd051729e86f70d69d5585c9ad715831f328d7f50e593da6939b3c",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D1%8B_%D1%81%D0%B5%D0%BB%D0%B0_%D0%94%D0%B5%D0%B1%D1%91%D1%81%D1%8B.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=700018226",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/98/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B9_%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D1%8B_%D1%81%D0%B5%D0%BB%D0%B0_%D0%94%D0%B5%D0%B1%D1%91%D1%81%D1%8B.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4000,
+        3000
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Yan.gorev",
+      "source_attribution": "",
+      "published_credit": "Yan.gorev",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91f792d67e6030e8f2aef"
+      ],
+      "city": "Десногорск",
+      "image": "68b91f792d67e6030e8f2aef-9e3bfc6816.webp",
+      "webp_sha256": "9e3bfc68165c3a9b874e700cc33bce67ca33af50b2d4317686ff06adf5359360",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Desnogorsk_Reservoir_2014-10-04_17-02-55_IMG_8217_(32369461800).jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=948363707",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/97/Desnogorsk_Reservoir_2014-10-04_17-02-55_IMG_8217_%2832369461800%29.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5027,
+        2113
+      ],
+      "source_credit": "2014-10-04_17-02-55_IMG_8217",
+      "source_artist": "Max Dawncat",
+      "source_attribution": "",
+      "published_credit": "Max Dawncat",
+      "terms": "CC BY 2.0",
+      "terms_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "670422f9b2e4d3685fd0e341"
+      ],
+      "city": "Екатеринбург",
+      "image": "670422f9b2e4d3685fd0e341-a8d33dc47d.webp",
+      "webp_sha256": "a8d33dc47d506eda151764f7d26ac35e4d08ee486ed35e57108a19fc69fb85ff",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%93%D0%BE%D1%80%D1%81%D0%BE%D0%B2%D0%B5%D1%82_%D0%90%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%D0%B0.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1185502417",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/29/%D0%93%D0%BE%D1%80%D1%81%D0%BE%D0%B2%D0%B5%D1%82_%D0%90%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%95%D0%BA%D0%B0%D1%82%D0%B5%D1%80%D0%B8%D0%BD%D0%B1%D1%83%D1%80%D0%B3%D0%B0.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4928,
+        3264
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Митрохина Марина",
+      "source_attribution": "",
+      "published_credit": "Митрохина Марина",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a2be4bf9f7c8a172264ce80"
+      ],
+      "city": "Железногорск",
+      "image": "6a2be4bf9f7c8a172264ce80-2b576648fa.webp",
+      "webp_sha256": "2b576648fa78a27d3ef6f1f311da3cc1e9a374f1b8406408cc1057354699f861",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Zheleznogorsk_84.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1307215073",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/64/Zheleznogorsk_84.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2592,
+        1944
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Alexander Mikhalenko",
+      "source_attribution": "",
+      "published_credit": "Alexander Mikhalenko",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91ac82d67e6030e8f2886"
+      ],
+      "city": "Железногорск",
+      "image": "68b91ac82d67e6030e8f2886-c4411f360f.webp",
+      "webp_sha256": "c4411f360fa9c20eeadf38c83c0e31e849a97ea5a1793b808106e3107c657312",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Zheleznogorsk_(Kursk_Oblast)._Post_office.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/17/Zheleznogorsk_%28Kursk_Oblast%29._Post_office.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4160,
+        3120
+      ],
+      "source_credit": "Own work",
+      "source_artist": "user:Dinamik",
+      "source_attribution": "",
+      "published_credit": "user:Dinamik",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91e312d67e6030e8f29e0"
+      ],
+      "city": "Заречный",
+      "image": "68b91e312d67e6030e8f29e0-3c2b98053b.webp",
+      "webp_sha256": "3c2b98053b3da9c9882842e838ebaecbbc4dbda113011a656802ff8c223ee1fc",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Children_technical_creativity_center_in_Zarechniy,_Penza_Oblast.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=856260659",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/60/Children_technical_creativity_center_in_Zarechniy%2C_Penza_Oblast.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1600,
+        1200
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Dinamik",
+      "source_attribution": "",
+      "published_credit": "Dinamik",
+      "terms": "PD-self",
+      "terms_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91b262d67e6030e8f288d"
+      ],
+      "city": "Зеленогорск",
+      "image": "68b91b262d67e6030e8f288d-b8867570d4.webp",
+      "webp_sha256": "b8867570d4ae88814ce33107f67b9fd61983e9cc1fd9187f8f02d9e710f3b6e3",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1144306996",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a2/%D0%97%D0%B5%D0%BB%D0%B5%D0%BD%D0%BE%D0%B3%D0%BE%D1%80%D1%81%D0%BA.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1989,
+        1458
+      ],
+      "source_credit": "Зеленогорск",
+      "source_artist": "Turist45",
+      "source_attribution": "",
+      "published_credit": "Turist45",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6732263434d6a7ba1f676df5"
+      ],
+      "city": "Зуевка",
+      "image": "6732263434d6a7ba1f676df5-9c196d37fa.webp",
+      "webp_sha256": "9c196d37faf76dc9767127d4095c10e2d7be25ce4320ed9386acabd1c29c4f62",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%BD%D0%B0_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%97%D1%83%D0%B5%D0%B2%D0%BA%D0%B0.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/bd/%D0%92%D0%BE%D0%BA%D0%B7%D0%B0%D0%BB_%D0%BD%D0%B0_%D1%81%D1%82%D0%B0%D0%BD%D1%86%D0%B8%D0%B8_%D0%97%D1%83%D0%B5%D0%B2%D0%BA%D0%B0.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5184,
+        3904
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Ele-chudinovsk",
+      "source_attribution": "",
+      "published_credit": "Ele-chudinovsk",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "651ab27eca829f080e374f2b",
+        "6915752e732d56a1a8338032"
+      ],
+      "city": "Игра",
+      "image": "651ab27eca829f080e374f2b-955ba4381b.webp",
+      "webp_sha256": "955ba4381b62517a6cbf7fba5de3bbbdd26c6c67e865b54df1904976cd90f96b",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0_%D0%B2_%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BA%D0%B5_%D0%98%D0%B3%D1%80%D0%B0.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%98%D0%BE%D0%B0%D0%BD%D0%BD%D0%B0_%D0%91%D0%BE%D0%B3%D0%BE%D1%81%D0%BB%D0%BE%D0%B2%D0%B0_%D0%B2_%D0%BF%D0%BE%D1%81%D1%91%D0%BB%D0%BA%D0%B5_%D0%98%D0%B3%D1%80%D0%B0.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4603,
+        2589
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Yan.gorev",
+      "source_attribution": "",
+      "published_credit": "Yan.gorev",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении. Файл дополнительно кадрирован."
+    },
+    {
+      "city_ids": [
+        "64f2e5b29d99c0cad78aea77"
+      ],
+      "city": "Ижевск",
+      "image": "64f2e5b29d99c0cad78aea77-c1dec591e0.webp",
+      "webp_sha256": "c1dec591e00f519165bda75e0969931e23aead91fbcdcdb5580c71a066758c76",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Aerial_photographs_of_Izhevsk-108.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Aerial_photographs_of_Izhevsk-108.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3978,
+        1742
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a96cbe99130bc0e39f17471"
+      ],
+      "city": "Иркутск",
+      "image": "6a96cbe99130bc0e39f17471-6deb784102.webp",
+      "webp_sha256": "6deb7841025b87b18886a6e4ae42f643432a10f5c61a31418446843b691acec1",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Irkutsk,_Angara_River_Embankment,_Russia.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1162064514",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/57/Irkutsk%2C_Angara_River_Embankment%2C_Russia.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4912,
+        3264
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Argenberg",
+      "source_attribution": "© Vyacheslav Argenberg",
+      "published_credit": "© Vyacheslav Argenberg",
+      "terms": "CC BY 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6524f9215dfa8e7d32abf933"
+      ],
+      "city": "Казань",
+      "image": "6524f9215dfa8e7d32abf933-1a4ba28076.webp",
+      "webp_sha256": "1a4ba28076aebc6ec6fd0aaf5141f9307d23e214d6d44c3ac8efee80ac1aaa50",
+      "file_page": "https://commons.wikimedia.org/wiki/File:City_view_of_Kazan_from_Kremlin.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1031599448",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/65/City_view_of_Kazan_from_Kremlin.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3865,
+        2881
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Amikeco (В. Иванов)",
+      "source_attribution": "",
+      "published_credit": "Amikeco (В. Иванов)",
+      "terms": "CC0",
+      "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b73089951b133b595305a2"
+      ],
+      "city": "Калининград",
+      "image": "68b73089951b133b595305a2-118effee22.webp",
+      "webp_sha256": "118effee220ea564cc2d5a0a684eda82c8c7b81fbbcfbbb077be56b81472b7a3",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kaliningrad_-_Cathedral_at_night_-_2024-06-11.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/15/Kaliningrad_-_Cathedral_at_night_-_2024-06-11.jpg",
+      "original_sha1": null,
+      "original_size": [
+        6000,
+        3368
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Александр Сигачёв",
+      "source_attribution": "",
+      "published_credit": "Александр Сигачёв",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "65142cb07311e4b7d25efd5c"
+      ],
+      "city": "Камбарка",
+      "image": "65142cb07311e4b7d25efd5c-b15c661fc8.webp",
+      "webp_sha256": "b15c661fc8e05a2faaa22c72122c8a1a960827d8891c7fc486d4fb5523480888",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D0%BC%D0%B1%D0%B0%D1%80%D0%BA%D0%B0_%D0%9F%D0%BB%D0%BE%D1%82%D0%B8%D0%BD%D0%B0.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1005773975",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/%D0%9A%D0%B0%D0%BC%D0%B1%D0%B0%D1%80%D0%BA%D0%B0_%D0%9F%D0%BB%D0%BE%D1%82%D0%B8%D0%BD%D0%B0.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1280,
+        960
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Skillpro",
+      "source_attribution": "",
+      "published_credit": "Skillpro",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6761585e0d933dda11a0c7a0"
+      ],
+      "city": "Кез",
+      "image": "6761585e0d933dda11a0c7a0-c62618ddad.webp",
+      "webp_sha256": "c62618ddaddbfb4fc5039f334ed578cb9798dba1733aefa6c92ab525a226b6ff",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kez-4.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Kez-4.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5529,
+        3899
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "64a1250f2e9bc003754c85d4"
+      ],
+      "city": "Киров",
+      "image": "64a1250f2e9bc003754c85d4-b355982db1.webp",
+      "webp_sha256": "b355982db1d2aca3e81d16d6817141e4a460aa65eb00e1065a4266a503d6699a",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Vue_de_Kirov_en_hiver.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/03/Vue_de_Kirov_en_hiver.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3543,
+        2362
+      ],
+      "source_credit": "https://bkdrf.ru/News/Read/v-kirovskoy-oblasti-po-natsproektu-otremontiruyut-24-ulitsy-vedushchie-k-sotsialno-znachimym-obektam",
+      "source_artist": "bkdrf",
+      "source_attribution": "bkdrf.ru",
+      "published_credit": "bkdrf.ru",
+      "terms": "CC BY 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении.",
+      "author_url": "https://bkdrf.ru/",
+      "original_publisher": "https://bkdrf.ru/News/Read/v-kirovskoy-oblasti-po-natsproektu-otremontiruyut-24-ulitsy-vedushchie-k-sotsialno-znachimym-obektam"
+    },
+    {
+      "city_ids": [
+        "68fe0c4aebf3dc10e12549e6"
+      ],
+      "city": "Кирово-Чепецк",
+      "image": "68fe0c4aebf3dc10e12549e6-4233ee23ed.webp",
+      "webp_sha256": "4233ee23ed053195ec56026b027632d3b9195df3a87fc3c6b015241c1524077c",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kirovo-chepetsk_20111126_0028_ShiftN.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/90/Kirovo-chepetsk_20111126_0028_ShiftN.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4120,
+        2826
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Own work",
+      "source_attribution": "",
+      "published_credit": "Svetlov Artem",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a83106a7c09b26049dc30f4"
+      ],
+      "city": "Кисловодск",
+      "image": "6a83106a7c09b26049dc30f4-a18e996a18.webp",
+      "webp_sha256": "a18e996a18c1f6959699242fd5299ab771cb14afce29a5ade4e32e3a2f85b2c0",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kislovodsk_PA140163_2495.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1015869341",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Kislovodsk_PA140163_2495.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3743,
+        2495
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Alexxx1979",
+      "source_attribution": "",
+      "published_credit": "Alexxx1979",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b919f12d67e6030e8f2878"
+      ],
+      "city": "Краснокаменск",
+      "image": "68b919f12d67e6030e8f2878-7738d109d4.webp",
+      "webp_sha256": "7738d109d41aefbe0eecba14d42140688b652d72bd8ae78150759e777526f3cf",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%B8%D0%90%D0%97-677_%D0%BD%D0%B0_%D1%83%D0%BB%D0%B8%D1%86%D0%B5_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0.JPG",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1056155200",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ae/%D0%9B%D0%B8%D0%90%D0%97-677_%D0%BD%D0%B0_%D1%83%D0%BB%D0%B8%D1%86%D0%B5_%D0%9A%D1%80%D0%B0%D1%81%D0%BD%D0%BE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B0.JPG",
+      "original_sha1": null,
+      "original_size": [
+        4928,
+        3264
+      ],
+      "source_credit": "Own work",
+      "source_artist": "LxAndrew",
+      "source_attribution": "",
+      "published_credit": "LxAndrew",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91bac2d67e6030e8f2894"
+      ],
+      "city": "Курчатов",
+      "image": "68b91bac2d67e6030e8f2894-c87a00a646.webp",
+      "webp_sha256": "c87a00a646baac9bb78239a8579089d999735a9ab0c0b11436e9e2f4439efe8c",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kurchatov_embankment.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1081493489",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Kurchatov_embankment.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2675,
+        1769
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Transcend (rus)",
+      "source_attribution": "",
+      "published_credit": "Transcend (rus)",
+      "terms": "PD-self",
+      "terms_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "670653ead68cf8ecb0f27657"
+      ],
+      "city": "Махачкала",
+      "image": "670653ead68cf8ecb0f27657-9822aa38f1.webp",
+      "webp_sha256": "9822aa38f1f4c54c6ec020766852a39b6ea9b4b3ece92ba3cf107d26044e71cf",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%A2%D0%B0%D1%80%D0%BA%D0%B8-%D0%A2%D0%B0%D1%83.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1077278807",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/5/5a/%D0%9C%D0%B0%D1%85%D0%B0%D1%87%D0%BA%D0%B0%D0%BB%D0%B0_%D0%BD%D0%B0_%D1%84%D0%BE%D0%BD%D0%B5_%D0%A2%D0%B0%D1%80%D0%BA%D0%B8-%D0%A2%D0%B0%D1%83.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4056,
+        2280
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Suleymannabiev",
+      "source_attribution": "",
+      "published_credit": "Suleymannabiev",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "66fbec18e8b509416b7cf64b"
+      ],
+      "city": "Минеральные Воды",
+      "image": "66fbec18e8b509416b7cf64b-036213dea0.webp",
+      "webp_sha256": "036213dea0f995b2da8076ca090c7b956d70ee61007d6867aba5967b2ff65b5f",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC_%D0%B2_%D0%9C%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%92%D0%BE%D0%B4%D0%B0%D1%85(3).jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1132898993",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a4/%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%85%D1%80%D0%B0%D0%BC_%D0%B2_%D0%9C%D0%B8%D0%BD%D0%B5%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D1%85_%D0%92%D0%BE%D0%B4%D0%B0%D1%85%283%29.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4160,
+        3120
+      ],
+      "source_credit": "Own work",
+      "source_artist": "GennadyL",
+      "source_attribution": "",
+      "published_credit": "GennadyL",
+      "terms": "CC0",
+      "terms_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "64f820b29ba533a792dbc9e8"
+      ],
+      "city": "Москва",
+      "image": "64f820b29ba533a792dbc9e8-a9f246b925.webp",
+      "webp_sha256": "a9f246b9252c7997e86e260a0b2c8e25cb44d67d88be824a07c022d54134749a",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Moscow_July_2011-16.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1302074918",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/01/Moscow_July_2011-16.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2896,
+        1944
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Alvesgaspar",
+      "source_attribution": "",
+      "published_credit": "Alvesgaspar",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68adf8dd58056dc43f886680"
+      ],
+      "city": "Неман",
+      "image": "68adf8dd58056dc43f886680-742ab0b5a7.webp",
+      "webp_sha256": "742ab0b5a7fba6ee3f5e59384fdc40ec6de3ee6919c14cea773cbe42e72b33be",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B5%D0%BC%D0%B0%D0%BD._%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%A0%D0%B0%D0%B3%D0%BD%D0%B8%D1%82.JPG",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1233146384",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/cd/%D0%9D%D0%B5%D0%BC%D0%B0%D0%BD._%D0%97%D0%B0%D0%BC%D0%BE%D0%BA_%D0%A0%D0%B0%D0%B3%D0%BD%D0%B8%D1%82.JPG",
+      "original_sha1": null,
+      "original_size": [
+        3648,
+        2736
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Дмитрий Кулаков",
+      "source_attribution": "",
+      "published_credit": "Дмитрий Кулаков",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a5a23d80eb332c9c91e9049"
+      ],
+      "city": "Нижний Новгород",
+      "image": "6a5a23d80eb332c9c91e9049-25cf4fa52f.webp",
+      "webp_sha256": "25cf4fa52ffd9504223d6d40f1b4cd20c60af0a8ff1bf2b81fe60d502966b385",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Nizhny_Novgorod_2025-04-29_Minin_and_Pozharsky_square_01.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1173831307",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Nizhny_Novgorod_2025-04-29_Minin_and_Pozharsky_square_01.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5456,
+        3632
+      ],
+      "source_credit": "Own work",
+      "source_artist": "AlexTref871",
+      "source_attribution": "",
+      "published_credit": "AlexTref871",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b919b82d67e6030e8f27e2"
+      ],
+      "city": "Нововоронеж",
+      "image": "68b919b82d67e6030e8f27e2-4f38473b30.webp",
+      "webp_sha256": "4f38473b309f4534a90ed14558ccffb517e52889b326c0c5ff06e5e1ad6b598d",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kosmonavtov_street_Novovoronezh.JPG",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1121740581",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Kosmonavtov_street_Novovoronezh.JPG",
+      "original_sha1": null,
+      "original_size": [
+        2816,
+        2112
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Timur Mamedrzaev",
+      "source_attribution": "",
+      "published_credit": "Timur Mamedrzaev",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91a702d67e6030e8f287f"
+      ],
+      "city": "Обнинск",
+      "image": "68b91a702d67e6030e8f287f-a7e71f9d75.webp",
+      "webp_sha256": "a7e71f9d75c70184de1e81645afc2dd71414524e62acf341bd91d90cd88c7e8b",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Center_Obninsk_view_at_the_meteorological_twr.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=852503864",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Center_Obninsk_view_at_the_meteorological_twr.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3892,
+        2919
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Philip Alon",
+      "source_attribution": "",
+      "published_credit": "Philip Alon",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a0ec1a8b6a51fb50dfece55"
+      ],
+      "city": "Одинцово",
+      "image": "6a0ec1a8b6a51fb50dfece55-b26cdbeeb6.webp",
+      "webp_sha256": "b26cdbeeb620796d3b988137054c5b32f5849215cd75a854eb85fb7ac3dde240",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Odintsovo_2024-06_1719265417.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1162311749",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Odintsovo_2024-06_1719265417.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3872,
+        2592
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Artyom Svetlov",
+      "source_attribution": "Artem Svetlov",
+      "published_credit": "Artem Svetlov",
+      "terms": "CC BY 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a0d8b83b6a51fb50dfe9526"
+      ],
+      "city": "Октябрьский",
+      "image": "6a0d8b83b6a51fb50dfe9526-6d03b3f899.webp",
+      "webp_sha256": "6d03b3f899ee60b53c88beb1a4d3361624d23bdfd144c621b67806d3388ffa7b",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%93%D0%BB%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=897364898",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%D0%9E%D0%BA%D1%82%D1%8F%D0%B1%D1%80%D1%8C%D1%81%D0%BA%D0%B8%D0%B9_%D0%93%D0%BB%D0%B0%D0%B7%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1280,
+        960
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Bouty",
+      "source_attribution": "",
+      "published_credit": "Bouty",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "64f17b019d99c0cad78adb16"
+      ],
+      "city": "Пермь",
+      "image": "64f17b019d99c0cad78adb16-66491369b0.webp",
+      "webp_sha256": "66491369b03efdff0d4fbbd7d9e5cd9c7d7f821d5072dc60d60ea0424906fc0f",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Perm._Kama_River_P6232055_2575.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Perm._Kama_River_P6232055_2575.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3862,
+        2575
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Alexxx1979",
+      "source_attribution": "",
+      "published_credit": "Alexxx1979",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91e012d67e6030e8f29d9"
+      ],
+      "city": "Полярные Зори",
+      "image": "68b91e012d67e6030e8f29d9-03c90f528b.webp",
+      "webp_sha256": "03c90f528bbc5c310ba00411555f1bebc8ee7bdc4ecaf5c3019c7f43f212fc79",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB._%D0%B3._%D0%9F%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%97%D0%BE%D1%80%D0%B8._%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.2009.%D0%BC%D0%B0%D0%B9.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1162588563",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/6f/%D0%9C%D1%83%D1%80%D0%BC%D0%B0%D0%BD%D1%81%D0%BA%D0%B0%D1%8F_%D0%BE%D0%B1%D0%BB._%D0%B3._%D0%9F%D0%BE%D0%BB%D1%8F%D1%80%D0%BD%D1%8B%D0%B5_%D0%97%D0%BE%D1%80%D0%B8._%D0%9F%D0%B0%D0%BD%D0%BE%D1%80%D0%B0%D0%BC%D0%B0.2009.%D0%BC%D0%B0%D0%B9.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2592,
+        1944
+      ],
+      "source_credit": "Own work",
+      "source_artist": "КольскаяАЭС",
+      "source_attribution": "",
+      "published_credit": "КольскаяАЭС",
+      "terms": "PD-self",
+      "terms_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6513fc7d7311e4b7d25ef654"
+      ],
+      "city": "Понино",
+      "image": "6513fc7d7311e4b7d25ef654-348ed576e9.webp",
+      "webp_sha256": "348ed576e980724d79c2f3da27047ac9a70722ead6af8e0a7224f6446747f4c6",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Ponino-Troitsa-modern.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/3/32/Ponino-Troitsa-modern.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1280,
+        960
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Злобин П.С.",
+      "source_attribution": "",
+      "published_credit": "Злобин П.С.",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "670b57c1c33bf78cda78d1c2"
+      ],
+      "city": "Реж",
+      "image": "670b57c1c33bf78cda78d1c2-59684d7fd6.webp",
+      "webp_sha256": "59684d7fd6b372b2c40ecfac66580854ea31799b020d6b30bdecb46f9153e380",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Buildings_in_Rezh_(July_2024)_-_12.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1142906288",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Buildings_in_Rezh_%28July_2024%29_-_12.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5880,
+        3309
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "657977d78cb8342a45f113ce"
+      ],
+      "city": "Самара",
+      "image": "657977d78cb8342a45f113ce-12959fb298.webp",
+      "webp_sha256": "12959fb2983ce8d95dcc6d680a7e7146f3bcabfdaadc1cf42a28451ae271e841",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Samara_embankment_(April_2026)_-_0_1.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1293093340",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/69/Samara_embankment_%28April_2026%29_-_0_1.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5781,
+        1991
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "653b92645094ad7589af5349"
+      ],
+      "city": "Санкт-Петербург",
+      "image": "653b92645094ad7589af5349-7fe6384ef3.webp",
+      "webp_sha256": "7fe6384ef3803d2c17e43132b9cab1dbb6d70e9cee38c42612704c54c8549950",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Palace_Bridge_SPB_(img2)_Crop.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1092582820",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Palace_Bridge_SPB_%28img2%29_Crop.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5500,
+        3093
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Florstein (Telegram:WikiPhoto.Space)",
+      "source_attribution": "Alex 'Florstein' Fedorov",
+      "published_credit": "Alex 'Florstein' Fedorov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "65142ca67311e4b7d25efd01"
+      ],
+      "city": "Сарапул",
+      "image": "65142ca67311e4b7d25efd01-88e72522fb.webp",
+      "webp_sha256": "88e72522fba05a3a5a95230f8821c4bee0ff01704b560ea4d0a8c78939f0718f",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Kama_River_in_Sarapul-3.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Kama_River_in_Sarapul-3.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5872,
+        2275
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b922b32d67e6030e8f2db7"
+      ],
+      "city": "Северск",
+      "image": "68b922b32d67e6030e8f2db7-9b38a6b924.webp",
+      "webp_sha256": "9b38a6b9247c9a48540f9f2c875a029da9e8d13cf71421db92eb05f34d795652",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D1%81%D0%BA.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1153864482",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/7/73/%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9_%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D1%81%D0%BA.jpg",
+      "original_sha1": null,
+      "original_size": [
+        2000,
+        1125
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Артём Полоз",
+      "source_attribution": "",
+      "published_credit": "Артём Полоз",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b915922d67e6030e8f2334"
+      ],
+      "city": "Советск",
+      "image": "68b915922d67e6030e8f2334-767a8a45b6.webp",
+      "webp_sha256": "767a8a45b6d764181ce54072ad0ae49bf28ae26dccbe9d44559938f56de9dc1f",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Sovetsk_(52754368304).jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1255652196",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/05/Sovetsk_%2852754368304%29.jpg",
+      "original_sha1": null,
+      "original_size": [
+        6016,
+        4016
+      ],
+      "source_credit": "Sovetsk",
+      "source_artist": "kishjar? from Moscow, Russia",
+      "source_attribution": "",
+      "published_credit": "kishjar? from Moscow, Russia",
+      "terms": "CC BY 2.0",
+      "terms_url": "https://creativecommons.org/licenses/by/2.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении. Файл дополнительно кадрирован."
+    },
+    {
+      "city_ids": [
+        "68b02ee158056dc43f888e2c"
+      ],
+      "city": "Сосновый Бор",
+      "image": "68b02ee158056dc43f888e2c-ea65d96490.webp",
+      "webp_sha256": "ea65d96490e295d52198d70d2fba07cd9f333bfb6377bf3064af586be6e615b9",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Sosnovy_Bor,_Petra_Velikogo_street.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=703955635",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Sosnovy_Bor%2C_Petra_Velikogo_street.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3008,
+        2000
+      ],
+      "source_credit": "https://web.archive.org/web/20161024103134/http://www.panoramio.com/photo/75454259",
+      "source_artist": "demonzak",
+      "source_attribution": "demonzak",
+      "published_credit": "demonzak",
+      "terms": "CC BY 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "64d2a77511b830b1252d09e6"
+      ],
+      "city": "Сочи",
+      "image": "64d2a77511b830b1252d09e6-544a9d5e45.webp",
+      "webp_sha256": "544a9d5e45a98f2ca86d4c04fd271055725d65f4ebaf2d4fce133c9faf14b464",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Sochi_harbour.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=961736725",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Sochi_harbour.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3264,
+        2448
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Trace",
+      "source_attribution": "",
+      "published_credit": "Trace",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "67038307b2e4d3685fd0bae8"
+      ],
+      "city": "Тюмень",
+      "image": "67038307b2e4d3685fd0bae8-d5c12b0ab8.webp",
+      "webp_sha256": "d5c12b0ab8c0425e81f5ca0467eb65e3281f976a45d1266138f64826a06af484",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Tyumen_Urban_Okrug_Tyumen_2023-06_1687977304.JPG",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Tyumen_Urban_Okrug_Tyumen_2023-06_1687977304.JPG",
+      "original_sha1": null,
+      "original_size": [
+        3872,
+        2592
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Artyom Svetlov",
+      "source_attribution": "Artem Svetlov",
+      "published_credit": "Artem Svetlov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "670e3974068359aaa68aa3ea"
+      ],
+      "city": "Ува",
+      "image": "670e3974068359aaa68aa3ea-480b0acbc7.webp",
+      "webp_sha256": "480b0acbc7da72ad93720f5f297af5ff35ac70163f5b101708bed8eacdeec3a1",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%90%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%A3%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=914646041",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/8/86/%D0%90%D0%B4%D0%BC%D0%B8%D0%BD%D0%B8%D1%81%D1%82%D1%80%D0%B0%D1%86%D0%B8%D1%8F_%D0%A3%D0%B2%D0%B8%D0%BD%D1%81%D0%BA%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B0.jpg",
+      "original_sha1": null,
+      "original_size": [
+        4000,
+        3000
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Yan.gorev",
+      "source_attribution": "",
+      "published_credit": "Yan.gorev",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91fa92d67e6030e8f2af6"
+      ],
+      "city": "Удомля",
+      "image": "68b91fa92d67e6030e8f2af6-575f0982f0.webp",
+      "webp_sha256": "575f0982f0be2162cd77f4acc9074a23be7c7216c1fa200bdcd51e3b1481a7b6",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Udomlya_central_square_01.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1267700867",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Udomlya_central_square_01.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3456,
+        2304
+      ],
+      "source_credit": "Own work",
+      "source_artist": "A.Savin",
+      "source_attribution": "",
+      "published_credit": "A.Savin",
+      "terms": "CC BY-SA 3.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b9164d2d67e6030e8f2401"
+      ],
+      "city": "Усолье-Сибирское",
+      "image": "68b9164d2d67e6030e8f2401-2dd06aa023.webp",
+      "webp_sha256": "2dd06aa0239af91335b36ecce97827b3910db946474ad31cc72c5c35eb660609",
+      "file_page": "https://commons.wikimedia.org/wiki/File:City_beach_in_Usolie-Sibirskoe,_River_Angara_shore.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=861450280",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/City_beach_in_Usolie-Sibirskoe%2C_River_Angara_shore.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5089,
+        2505
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Andrijko Z.",
+      "source_attribution": "",
+      "published_credit": "Andrijko Z.",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "671f5ecb31a238de0842e25c"
+      ],
+      "city": "Уфа",
+      "image": "671f5ecb31a238de0842e25c-2865ee87d9.webp",
+      "webp_sha256": "2865ee87d92da38f839f4e26f74d7069883fcfb85375fd799b129e4790532a96",
+      "file_page": "https://commons.wikimedia.org/wiki/File:View_of_the_Zaton_bridge_in_Ufa.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/dc/View_of_the_Zaton_bridge_in_Ufa.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3264,
+        2448
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Ayratayrat",
+      "source_attribution": "",
+      "published_credit": "Ayratayrat",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6a0d9090b6a51fb50dfe9bd8"
+      ],
+      "city": "Химки",
+      "image": "6a0d9090b6a51fb50dfe9bd8-ae491bd3bc.webp",
+      "webp_sha256": "ae491bd3bcbaf10683e9f1ccddf4240dc1c5044d9d362a7ad0b7209c054f8b9c",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Khimki_2_.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=857323449",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Khimki_2_.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1280,
+        960
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Lavan83",
+      "source_attribution": "",
+      "published_credit": "Lavan83",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "68b91d9a2d67e6030e8f297e"
+      ],
+      "city": "Электросталь",
+      "image": "68b91d9a2d67e6030e8f297e-6720533489.webp",
+      "webp_sha256": "67205334898d7bd30282e3cc5da8bede13f23d80f7aa49928020e2a5ea429537",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Russia,_Elektrostal._Street_Karla_Marksa._img-052.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1295231439",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/66/Russia%2C_Elektrostal._Street_Karla_Marksa._img-052.jpg",
+      "original_sha1": null,
+      "original_size": [
+        1500,
+        1125
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Dmitry Makeev",
+      "source_attribution": "",
+      "published_credit": "Dmitry Makeev",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "66bb8b98190b04a35df8d231"
+      ],
+      "city": "Юкаменское",
+      "image": "66bb8b98190b04a35df8d231-f477e8c1b5.webp",
+      "webp_sha256": "f477e8c1b5b405ccb9f489a31f6d8ff087f526a37f1e37a0a3afdd2527a36662",
+      "file_page": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%BE%D0%BC_%D1%81%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0,_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0,_6,_%D0%AE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5,_%D0%AE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD,_%D0%A3%D0%B4%D0%BC%D1%83%D1%80%D1%82%D0%B8%D1%8F.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/%D0%94%D0%BE%D0%BC_%D1%81%D0%B2%D1%8F%D1%89%D0%B5%D0%BD%D0%BD%D0%B8%D0%BA%D0%B0%2C_%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C_6%2C_%D0%AE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%2C_%D0%AE%D0%BA%D0%B0%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%2C_%D0%A3%D0%B4%D0%BC%D1%83%D1%80%D1%82%D0%B8%D1%8F.jpg",
+      "original_sha1": null,
+      "original_size": [
+        3000,
+        2250
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Geoalex",
+      "source_attribution": "",
+      "published_credit": "Geoalex",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6722171531a238de08440218"
+      ],
+      "city": "Якшур-Бодья",
+      "image": "6722171531a238de08440218-470702de90.webp",
+      "webp_sha256": "470702de901d03f8eaea2146433e30e6229cd9fbdd93a88ca6df23451c66766c",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Church_of_Saint_Nicholas_in_Yakshur-Bodya-1.jpg",
+      "verified_revision": null,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Church_of_Saint_Nicholas_in_Yakshur-Bodya-1.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5233,
+        4308
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Bukharov",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Bukharov",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "681cac521335ce16768358bb"
+      ],
+      "city": "Ямашурма",
+      "image": "681cac521335ce16768358bb-69c77b4d8b.webp",
+      "webp_sha256": "69c77b4d8b2f0796b9b7d4f60c63e9378bab914afa09bf78b172227e093e8275",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Yamashurma_(2024-03-28)_04.jpg",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1167255782",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Yamashurma_%282024-03-28%29_04.jpg",
+      "original_sha1": null,
+      "original_size": [
+        5152,
+        3864
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Vyacheslav Kirillin",
+      "source_attribution": "",
+      "published_credit": "Vyacheslav Kirillin",
+      "terms": "CC BY-SA 4.0",
+      "terms_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    },
+    {
+      "city_ids": [
+        "6627aee555a3066676fec4f7"
+      ],
+      "city": "Ярославль",
+      "image": "6627aee555a3066676fec4f7-07b790ad39.webp",
+      "webp_sha256": "07b790ad394876800e5964935a07973412ebf678c2eca75a4686d1a9e60b02e8",
+      "file_page": "https://commons.wikimedia.org/wiki/File:Yaroslavl-strelka.JPG",
+      "verified_revision": "https://commons.wikimedia.org/w/index.php?oldid=1263605566",
+      "original": "https://upload.wikimedia.org/wikipedia/commons/6/61/Yaroslavl-strelka.JPG",
+      "original_sha1": null,
+      "original_size": [
+        3383,
+        1507
+      ],
+      "source_credit": "Own work",
+      "source_artist": "Serg2",
+      "source_attribution": "",
+      "published_credit": "Serg2",
+      "terms": "Public domain",
+      "terms_url": "https://commons.wikimedia.org/wiki/Template:PD-self",
+      "modifications": "Уменьшение или конвертация в WebP, кадрирование при отображении."
+    }
+  ]
+}
