@@ -17,28 +17,20 @@ export const useTracks = defineStore('tracks', {
   getters: {
   },
   actions: {
-    async getAll(page,filter) {
-     
-      if (page == 1) {
-        this.tracks = [];
-      }
+    async getAll(page, filter) {
+      if (this.isFetching) return
+      this.isFetching = true
       try {
-        if (!this.isFetching) {
-          this.isFetching = true
-          let response = await TrackService.getAll(
-            page, filter
-          );
-          this.isFetching = false
-
-          if (response.data && response.data.tracks && Array.isArray(response.data.tracks)) {
-            this.tracks.push(...response.data.tracks);
-          }
-          this.tracks = _.uniqBy(this.tracks, '_id')
-          return this.tracks
-        }
+        const response = await TrackService.getAll(page, filter)
+        if (!Array.isArray(response.data?.tracks)) throw new Error('Invalid tracks response')
+        const previous = page == 1 ? [] : this.tracks
+        this.tracks = _.uniqBy([...previous, ...response.data.tracks], '_id')
+        return this.tracks
       } catch (err) {
-        console.log(err);
-        this.isFetching = false;
+        console.log(err)
+        return undefined
+      } finally {
+        this.isFetching = false
       }
     },
     async create(track) {

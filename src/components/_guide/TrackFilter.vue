@@ -1,173 +1,36 @@
 <script setup>
-import { suggestAddress } from '../../service/dadataService.js';
-import { ref, onMounted, watch, computed } from "vue";
-
-import { useTracks } from "../../stores/track";
-import { useLocations } from "../../stores/locations";
-
-const trackStore = useTracks()
-const locationsStore = useLocations()
-
+import { useTracks } from '../../stores/track'
+import CatalogFilterDialog from '../CatalogFilterDialog.vue'
+import { useDirectoryFilter } from '../../composables/useDirectoryFilter'
 const emit = defineEmits(['refreshTracks'])
-
-let isFilterShow = ref(false);
-// dadata
-let possibleLocations = ref([])
-let locationSearchRequest = ref("")
-const trackTypes = [
-  { value: 'пешком' },
-  { value: 'на велосипеде' },
-  { value: 'на автомобиле' },
-]
-
-function selectLocation(selected) {
-  for (let l of possibleLocations.value) {
-    if (l.value == selected) {
-      trackStore.filter.locationRadius = 50
-      trackStore.filter.location = l.location
-    }
-  }
-}
-
-function showFilter() { isFilterShow.value = true }
-function hideFilter() { isFilterShow.value = false; emit('refreshTracks') }
-
-function find() { emit('refreshTracks') }
-function resetForm() {
-  trackStore.filter.search = ''
-  trackStore.filter.locationRadius = 0
-  locationSearchRequest.value = ""
-  trackStore.filter.location = { name: "", shortName: "", type: "Point", coordinates: [] }
-  trackStore.filter.type = ''
-  emit('refreshTracks')
-}
-
-let filterString = computed(() => {
-  let keyString = ''
-  let f = trackStore.filter
-  if (f.location?.shortName) { keyString = keyString + ` ${f.location.shortName} ` }
-  if (f.locationRadius) { keyString = keyString + ` + ${f.locationRadius}км. ` }
-  if (f.search) { keyString = keyString + `${f.search}, ` }
-  if (f.type) { keyString = keyString + `${f.type}, ` }
-  return keyString.trim().replace(/,\s*$/, '')
-})
-
-let buttonTitle = computed(() => {
-  return filterString.value ? filterString.value : "Какие маршруты и где?"
-})
-
-watch(locationSearchRequest, async (newValue, oldValue) => {
-  if (newValue.trim().length > 2 && newValue.length > oldValue.length) {
-    try {
-      let suggestions = await suggestAddress(newValue, { toBound: "settlement" })
-      possibleLocations.value = []
-      for (let s of suggestions) {
-        let location = {
-          value: s.value,
-          location: {
-            name: s.value,
-            shortName: '',
-            type: 'Point',
-            coordinates: [
-              Number(s.data.geo_lon),
-              Number(s.data.geo_lat)
-            ]
-          }
-        }
-        if (s.data.settlement) location.location.shortName = s.data.settlement
-        else if (s.data.city) location.location.shortName = s.data.city
-        else location.location.shortName = s.value
-
-        possibleLocations.value.push(location)
-      }
-    } catch (error) {
-      console.log(error);
-    }
-  }
-})
-
-if (locationsStore?.location?.name) {
-  trackStore.filter.location.name = locationsStore.location.name
-  trackStore.filter.location.shortName = locationsStore.location.shortName
-  trackStore.filter.location.type = locationsStore.location.type
-  trackStore.filter.location.coordinates = locationsStore.location.coordinates
-  locationSearchRequest.value = locationsStore.location.name
-  trackStore.filter.locationRadius = 50
-}
-
-find()
-onMounted(async () => {
-  // no appState dependency for tracks filter for now
-});
+const store = useTracks()
+const { open, draft, summary, locationSearch, possibleLocations, locationError, suggestionsLoading, apply, reset, selectLocation } = useDirectoryFilter(store, emit, 'refreshTracks', true)
 </script>
 
 <template>
-  <a-row class="d-flex justify-center">
-    <a-col :xs="24" :lg="12" :md="16" class="pa-16">
-      <div style="background: #239fca; padding: 10px; border-radius: 12px; display: flex; align-items: center">
-        <div color="#239FCA" @click="showFilter" class="filter-button" type="button">
-          {{ buttonTitle }}
-        </div>
-        <a-button type="primary" shape="circle" class="ml-8" v-if="filterString" @click="resetForm">
-          <MdiIcon name="close" />
-        </a-button>
-      </div>
-    </a-col>
-  </a-row>
-
-  <a-modal v-model:open="isFilterShow" title="Поиск маршрута" :zIndex="900">
-    <a-row :gutter="[8, 8]" class="d-flex justify-center flex-wrap">
-      <a-col :span="24" class="d-flex direction-column">
-        <a-input v-model:value="trackStore.filter.search" placeholder="название маршрута" name="search"
-          style="z-index: 0; width: 100%; margin-bottom: 6px" allowClear />
-      </a-col>
-      <a-col :span="24">
-        <div>Адрес или координаты</div>
-        <a-auto-complete v-model:value="locationSearchRequest" style="width: 100%" :options="possibleLocations"
-          placeholder="Глазов" @select="selectLocation" allowClear>
-        </a-auto-complete>
-        <div v-if="locationSearchRequest">
-          <a-slider v-model:value="trackStore.filter.locationRadius" :step="50" :min="0" :max="1000"
-            tooltipPlacement="right" :tipFormatter="(s) => s + ' км'" />
-          <b>Радиус поиска {{ trackStore.filter.locationRadius }} км.</b>
-        </div>
-      </a-col>
-
-      <a-col :span="24">
-        Тип маршрута
-        <a-select style="width: 100%" v-model:value="trackStore.filter.type" :options="trackTypes"
-          placeholder="пешком, на велосипеде" show-search allowClear>
-        </a-select>
-      </a-col>
-    </a-row>
-    <template #footer>
-      <a-button key="submit" style="border-radius: 18px" type="primary"
-        @click="hideFilter(), find()">Показать</a-button>
-      <a-button key="back" style="border-radius: 18px" @click="resetForm(), hideFilter()">Очистить</a-button>
-    </template>
-  </a-modal>
+  <CatalogFilterDialog v-model:open="open" title="Поиск маршрута" :summary="summary || 'Какие маршруты и где?'" :has-filters="Boolean(summary)" apply-label="Показать маршруты" :loading="store.isFetching" @apply="apply" @reset="reset">
+    <section class="catalog-filter-field">
+      <label for="track-search" class="catalog-filter-label">Название маршрута</label>
+      <a-input id="track-search" v-model:value="draft.search" placeholder="Название маршрута" allow-clear autocomplete="off" />
+    </section>
+    <section class="catalog-filter-field">
+      <label id="track-location-label" for="track-location" class="catalog-filter-label">Город или населённый пункт</label>
+      <a-auto-complete id="track-location" v-model:value="locationSearch" :options="possibleLocations" placeholder="Начните вводить город" aria-labelledby="track-location-label" allow-clear @select="selectLocation" />
+      <p v-if="suggestionsLoading" class="catalog-filter-hint" role="status">Ищем адреса…</p>
+      <p v-else-if="locationError" class="catalog-filter-error" role="status">{{ locationError }}</p>
+      <p v-else-if="locationSearch && !draft.location.coordinates.length" class="catalog-filter-hint">Выберите адрес из подсказок, чтобы искать поблизости.</p>
+    </section>
+    <section v-if="draft.location.coordinates.length" class="catalog-filter-field">
+      <label for="track-radius" class="catalog-filter-label">Радиус поиска — {{ draft.locationRadius }} км</label>
+      <a-slider id="track-radius" v-model:value="draft.locationRadius" :step="50" :min="0" :max="1000" :tip-formatter="value => `${value} км`" aria-label="Радиус поиска в километрах" />
+      <p v-if="!draft.locationRadius" class="catalog-filter-hint">Выберите радиус, чтобы ограничить поиск рядом с городом.</p>
+    </section>
+    <section class="catalog-filter-field">
+      <label id="track-type-label" for="track-type" class="catalog-filter-label">Тип маршрута</label>
+      <a-select id="track-type" v-model:value="draft.type" aria-labelledby="track-type-label">
+        <a-select-option value="">Все типы</a-select-option>
+        <a-select-option v-for="type in ['пешком', 'на велосипеде', 'на автомобиле']" :key="type" :value="type">{{ type }}</a-select-option>
+      </a-select>
+    </section>
+  </CatalogFilterDialog>
 </template>
-
-<style lang="scss" scoped>
-.active_filter {
-  color: #ff6600;
-  cursor: pointer;
-}
-
-.filter {
-  color: #227597;
-  cursor: pointer;
-}
-
-.filter-button {
-  background: white;
-  border-color: #239fca;
-  border-radius: 8px;
-  width: 100%;
-  display: flex;
-  align-items: center;
-  padding: 8px;
-  cursor: pointer;
-  color: rgba(0, 0, 0, 0.7);
-}
-</style>

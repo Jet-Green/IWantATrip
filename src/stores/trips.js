@@ -54,47 +54,48 @@ export const useTrips = defineStore('trips', {
             return TripService.createCatalogTrip(emailHtml, form, email, fullinfo)
         },
         async fetchTrips() {
+            if (this.isFetching) return false
             try {
-                if (!this.isFetching) {
-                    this.isFetching = true
-                    let response;
-                    let location = localStorage.getItem('location')
-                    if (location) {
-                        location = JSON.parse(location)
-                    }
-                    if (location?.name) {
-                        response = await TripService.fetchTrips(
-                            this.cursor,
-                            ...location.coordinates,
-                            this.tripFilter.query,
-                            this.tripFilter.start,
-                            this.tripFilter.end,
-                            this.tripFilter.type,
-                            this.tripFilter.tripRegion,
-                            this.tripFilter.locationRadius,
-                            location.name
-                        );
-                        this.isFetching = false
-                    } else {
-                        response = await TripService.fetchTrips(
-                            this.cursor,
-                            '', '',
-                            this.tripFilter.query,
-                            this.tripFilter.start,
-                            this.tripFilter.end,
-                            this.tripFilter.type,
-                            this.tripFilter.tripRegion,
-                            this.tripFilter.locationRadius,
-                            null
-                        );
-                        this.isFetching = false
-                    }
-                    this.trips.push(...response.data);
-                    this.trips = _.uniqBy(this.trips, '_id')
-                    this.cursor++
+                this.isFetching = true
+                let response;
+                let location = localStorage.getItem('location')
+                if (location) {
+                    location = JSON.parse(location)
                 }
+                if (location?.name) {
+                    response = await TripService.fetchTripsByCalendarDays(
+                        this.cursor,
+                        ...location.coordinates,
+                        this.tripFilter.query,
+                        this.tripFilter.start,
+                        this.tripFilter.end,
+                        this.tripFilter.type,
+                        this.tripFilter.tripRegion,
+                        this.tripFilter.locationRadius,
+                        location.name
+                    );
+                } else {
+                    response = await TripService.fetchTripsByCalendarDays(
+                        this.cursor,
+                        '', '',
+                        this.tripFilter.query,
+                        this.tripFilter.start,
+                        this.tripFilter.end,
+                        this.tripFilter.type,
+                        this.tripFilter.tripRegion,
+                        this.tripFilter.locationRadius,
+                        null
+                    );
+                }
+                this.trips.push(...response.data);
+                this.trips = _.uniqBy(this.trips, '_id')
+                this.cursor = response.nextCursor
+                return true
             } catch (err) {
                 console.log(err);
+                return false
+            } finally {
+                this.isFetching = false
             }
         },
         async fetchCatalogTrips() {

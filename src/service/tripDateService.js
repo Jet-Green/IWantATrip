@@ -1,3 +1,32 @@
+import { tripDayKey, tripOccurrences } from './tripCalendarDates.js'
+
+const HOUR = 60 * 60 * 1000
+// The legacy API requires two numeric bounds even for an open-ended search.
+export const MAX_TRIP_TIMESTAMP = 8640000000000000
+
+/** Selected timestamps denote calendar days in the visitor's timezone. */
+export function calendarTripRange(start, end) {
+    const firstDay = tripDayKey(start)
+    const lastDay = tripDayKey(end)
+    const startDay = firstDay || lastDay
+    const endDay = firstDay && lastDay ? lastDay : ''
+    if (!startDay || (endDay && startDay > endDay)) return null
+    return {
+        startDay,
+        endDay,
+        // Include author-local timestamps throughout the world's UTC offsets.
+        start: Date.parse(`${startDay}T00:00:00.000Z`) - 14 * HOUR,
+        end: endDay ? Date.parse(`${endDay}T23:59:59.999Z`) + 14 * HOUR : MAX_TRIP_TIMESTAMP,
+    }
+}
+
+/** Match one departure: a lower start bound, plus an optional upper end bound. */
+export function matchingCalendarOccurrence(trip, range) {
+    return tripOccurrences([trip])
+        .filter(({ startDay, endDay }) => startDay >= range.startDay && (!range.endDay || endDay <= range.endDay))
+        .sort((a, b) => a.startDay.localeCompare(b.startDay))[0]
+}
+
 // Даты тура (start/end) хранятся как таймстамп локальной полуночи автора,
 // а сдвиг его часового пояса — в поле timezoneOffset тура. Поэтому при выводе
 // сдвиг вычитается, а дата печатается в UTC: иначе у зрителя из другого пояса
@@ -38,10 +67,13 @@ export function formatTripDate(timestamp, timezoneOffset) {
 export function formatTripPeriod(trip) {
     if (!trip) return ''
 
-    let start = formatTripDate(trip.start, trip.timezoneOffset)
-    let end = formatTripDate(trip.end, trip.timezoneOffset)
+    // Search metadata preserves parent identity and booking data while showing
+    // the departure that actually fits the selected calendar interval.
+    const displayed = trip.calendarOccurrence ?? trip
+    let start = formatTripDate(displayed.start, displayed.timezoneOffset)
+    let end = formatTripDate(displayed.end, displayed.timezoneOffset)
 
-    if (trip.start < Date.now()) {
+    if (!trip.calendarOccurrence && trip.start < Date.now()) {
         for (const child of trip.children ?? []) {
             if (child?.start >= Date.now()) {
                 start = formatTripDate(child.start, child.timezoneOffset ?? trip.timezoneOffset)
