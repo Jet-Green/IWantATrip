@@ -3,14 +3,14 @@ import { useRouter } from 'vue-router';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useLocations } from '../../stores/locations';
 import CityHeroImage from '../CityHeroImage.vue';
-import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos';
+import { fetchCityHeroPhotos, resolvePublicCityHeroPhoto } from '../../service/cityHeroPhotos';
 
 const locations = useLocations()
-const photos = ref({ defaults: [], overrides: {} })
+const photos = ref({ defaults: [], overrides: {}, overridesAvailable: false })
 const loadedPhoto = ref(null)
 const showCredit = ref(false)
 const selectedPhoto = computed(() =>
-  resolveCityHeroPhoto(locations.location?._id, photos.value.defaults, photos.value.overrides)
+  resolvePublicCityHeroPhoto(locations.location?._id, photos.value)
 )
 
 onMounted(async () => {
