@@ -1,5 +1,17 @@
 const apiRoot = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 const assetsRoot = `${import.meta.env.BASE_URL}city-hero/`
+// Metadata stays bundled with the app so photo credits remain available even
+// when the API is down. Only the default image bytes move to the media bucket.
+const defaultsRoot = (import.meta.env.VITE_CITY_HERO_DEFAULTS_URL ||
+  (import.meta.env.PROD
+    ? 'https://storage.yandexcloud.net/goroda-img/city-hero/defaults/'
+    : assetsRoot)).replace(/\/?$/, '/')
+
+function uploadedImageUrl(url) {
+  // S3 uploads are already public absolute URLs. Legacy /images paths are
+  // served by the API, including installations mounted under an API prefix.
+  return /^https?:\/\//i.test(url) ? url : `${apiRoot}${url}`
+}
 
 async function readJson(url) {
   const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
@@ -48,7 +60,7 @@ export function resolveCityHeroPhoto(id, defaults, overrides) {
   const initialCrop = { x, y, zoom: 1 }
   return {
     ...photo,
-    image_url: override?.image_url ? `${apiRoot}${override.image_url}` : `${assetsRoot}${base.file}`,
+    image_url: override?.image_url ? uploadedImageUrl(override.image_url) : `${defaultsRoot}${base.file}`,
     crop: { ...initialCrop, ...override?.crop },
     mobile_crop: { ...initialCrop, ...override?.mobile_crop },
   }
