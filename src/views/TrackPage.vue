@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { ref, computed, watch, nextTick, onBeforeUnmount } from "vue";
 import maplibregl from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -388,7 +389,7 @@ onBeforeUnmount(() => {
     <div v-else-if="loadError" class="track-detail__state" role="alert">
       <h1>Маршрут пока недоступен</h1>
       <p>{{ loadError }}</p>
-      <a-button @click="loadTrack">Попробовать снова</a-button>
+      <a-button class="public-action" @click="loadTrack">Попробовать снова</a-button>
     </div>
     <div v-else-if="notFound" class="track-detail__state">
       <h1>Маршрут не найден</h1>
@@ -411,7 +412,7 @@ onBeforeUnmount(() => {
         </div>
         <button
           type="button"
-          class="track-detail__share"
+          class="public-action public-action--secondary track-detail__share"
           :aria-label="copied ? 'Ссылка скопирована' : 'Поделиться маршрутом'"
           @click="startShare"
         >
@@ -453,7 +454,7 @@ onBeforeUnmount(() => {
               </dd>
             </div>
           </dl>
-          <a href="#track-stops" class="track-detail__jump"
+          <a href="#track-stops" class="public-action track-detail__jump"
             >К остановкам и карте <MdiIcon name="arrow-down" size="20px"
           /></a>
         </div>
@@ -494,6 +495,7 @@ onBeforeUnmount(() => {
                 </p>
                 <div class="track-detail__stop-actions">
                   <button
+                    class="public-action public-action--secondary"
                     v-if="coordinates(place)"
                     type="button"
                     :disabled="!mapReady"
@@ -517,6 +519,7 @@ onBeforeUnmount(() => {
           <div class="track-detail__map-heading">
             <h2>Маршрут на карте</h2>
             <button
+              class="public-action public-action--secondary"
               v-if="mappedPlaces.length"
               type="button"
               :disabled="!mapReady"
@@ -533,7 +536,7 @@ onBeforeUnmount(() => {
             ></div>
             <button
               type="button"
-              class="track-detail__location"
+              class="public-action public-action--secondary track-detail__location"
               :disabled="locating || !mapReady"
               @click="getUserLocation"
             >
@@ -558,7 +561,7 @@ onBeforeUnmount(() => {
             :href="`https://www.openstreetmap.org/?mlat=${mappedPlaces[0].point[1]}&mlon=${mappedPlaces[0].point[0]}#map=14/${mappedPlaces[0].point[1]}/${mappedPlaces[0].point[0]}`"
             target="_blank"
             rel="noopener noreferrer"
-            class="track-detail__external"
+            class="public-action public-action--secondary track-detail__external"
             >Открыть в OpenStreetMap ↗</a
           >
         </section>
@@ -583,6 +586,7 @@ onBeforeUnmount(() => {
   gap: 16px;
 }
 .track-detail__header {
+  flex-wrap: wrap;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -623,7 +627,7 @@ onBeforeUnmount(() => {
   max-width: 860px;
   overflow-wrap: anywhere;
 }
-.track-detail button {
+.track-detail button:not(.public-action) {
   font: inherit;
   cursor: pointer;
 }
@@ -631,16 +635,7 @@ onBeforeUnmount(() => {
   cursor: default;
   opacity: 0.55;
 }
-.track-detail__share {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  flex-shrink: 0;
-  padding: 8px 0;
-  background: none;
-  border: 0;
-  color: #53656b;
-}
+
 .track-detail__intro {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
@@ -691,24 +686,8 @@ onBeforeUnmount(() => {
 .track-detail__endpoints a:hover {
   color: #d35600;
 }
-.track-detail__jump {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 28px;
-  padding: 14px 22px;
-  border-radius: 24px;
-  background: #ff6600;
-  color: white;
-  font-size: 14px;
-  line-height: 1.5;
-  font-weight: 600;
-}
-.track-detail__jump:hover {
-  background: #e85d00;
-  color: white;
-}
+.track-detail__jump { margin-top: 28px; }
+
 .track-detail__journey {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.2fr);
@@ -796,16 +775,7 @@ onBeforeUnmount(() => {
 .track-detail__stop-actions {
   margin-top: 9px;
 }
-.track-detail__stop-actions button,
-.track-detail__map-heading button {
-  padding: 0;
-  background: none;
-  border: none;
-  color: #536f76;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
+
 .track-detail__map-section {
   position: sticky;
   top: 100px;
@@ -813,6 +783,7 @@ onBeforeUnmount(() => {
   scroll-margin-top: 100px;
 }
 .track-detail__map-heading {
+  flex-wrap: wrap;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -836,21 +807,7 @@ onBeforeUnmount(() => {
   height: 100%;
   width: 100%;
 }
-.track-detail__location {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  background: white;
-  border: 1px solid #d9e1df;
-  border-radius: 12px;
-  padding: 11px 14px;
-  color: #434343;
-  font-size: 13px !important;
-  box-shadow: 0 2px 8px #0000000d;
-}
+.track-detail__location { position: absolute; top: 14px; left: 14px; }
 .track-detail__map-note {
   font-size: 12px;
   line-height: 1.65;
@@ -864,12 +821,7 @@ onBeforeUnmount(() => {
   margin: 0;
   line-height: 1.6;
 }
-.track-detail__external {
-  display: inline-block;
-  margin-top: 6px;
-  font-size: 12px;
-  color: #536f76;
-}
+.track-detail__external { margin-top: 12px; }
 .track-detail__empty {
   padding: 30px 0;
   color: #778086;
@@ -937,9 +889,7 @@ onBeforeUnmount(() => {
     font-size: 16px;
     margin-top: 12px;
   }
-  .track-detail__share span {
-    display: none;
-  }
+
   .track-detail__facts {
     gap: 6px 12px;
     font-size: 12px;

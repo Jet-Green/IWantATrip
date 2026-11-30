@@ -1,4 +1,5 @@
 <script setup>
+import '../../assets/styles/public-actions.css'
 import BackButtonAdaptive from "../BackButtonAdaptive.vue";
 import TrackCard from "./TrackCard.vue";
 import { onMounted, ref, nextTick } from "vue"
@@ -119,7 +120,7 @@ onMounted(async () => {
         <a-spin v-if="isLoading" size="large" style="display: flex; justify-content: center; margin: 40px 0;" />
 
         <div v-if="loadError" role="alert" class="catalog-load-error">
-          <p>{{ loadError }}</p><a-button @click="loadMoreError ? moreTracks() : loadTracks()">Повторить</a-button>
+          <p>{{ loadError }}</p><a-button class="public-action" @click="loadMoreError ? moreTracks() : loadTracks()">Повторить</a-button>
         </div>
         <div v-if="!isLoading && (!loadError || loadMoreError)" class="route-directory__grid">
           <TrackCard v-for="track of trackStore.tracks" :key="track._id" :track="track" variant="catalog" :id="track._id" />
@@ -132,7 +133,7 @@ onMounted(async () => {
         </a-row>
 
         <div class="justify-center d-flex ma-16" v-if="showMoreButton && !isLoading">
-          <a-button :loading="isLoadingMore" :disabled="isLoadingMore" @click="moreTracks">Показать ещё маршруты</a-button>
+          <a-button class="public-action" :loading="isLoadingMore" :disabled="isLoadingMore" @click="moreTracks">Показать ещё маршруты</a-button>
         </div>
       </a-col>
     </a-row>

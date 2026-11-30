@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useHead } from '@unhead/vue'
@@ -90,7 +91,7 @@ useHead(computed(() => ({
     <div v-if="loading" class="place-detail__loading" role="status" aria-label="Загрузка места"><a-spin size="large" /></div>
     <section v-else-if="loadError" class="place-detail__error" role="alert">
       <h1>{{ loadError }}</h1>
-      <a-button v-if="id" @click="loadPlace">Попробовать снова</a-button>
+      <a-button class="public-action" v-if="id" @click="loadPlace">Попробовать снова</a-button>
       <RouterLink :to="{ name: 'Places' }">Все места</RouterLink>
     </section>
     <template v-else-if="place">
@@ -116,14 +117,16 @@ useHead(computed(() => ({
             <h2>Как добраться</h2>
             <p v-if="place.location?.name" class="place-detail__address"><MdiIcon name="map-marker-outline" size="22px" />{{ place.location.name }}</p>
             <p v-if="coordinates" class="place-detail__coordinates">{{ coordinates[1] }}, {{ coordinates[0] }}</p>
-            <a v-if="directionsUrl" :href="directionsUrl" target="_blank" rel="noopener noreferrer" class="place-detail__directions">Построить маршрут<MdiIcon name="arrow-top-right" size="20px" /></a>
-            <a :href="mapUrl" target="_blank" rel="noopener noreferrer" class="place-detail__map-link">Открыть в Яндекс Картах<MdiIcon name="arrow-top-right" size="16px" /></a>
+            <div class="public-actions place-detail__map-actions">
+              <a v-if="directionsUrl" :href="directionsUrl" target="_blank" rel="noopener noreferrer" class="public-action place-detail__directions">Построить маршрут<MdiIcon name="arrow-top-right" size="20px" /></a>
+              <a :href="mapUrl" target="_blank" rel="noopener noreferrer" class="public-action place-detail__map-link" :class="{ 'public-action--secondary': directionsUrl }">Открыть в Яндекс Картах<MdiIcon name="arrow-top-right" size="16px" /></a>
+            </div>
           </section>
           <dl class="place-detail__facts">
             <div v-if="place.openingHours"><dt>Часы работы</dt><dd>{{ place.openingHours }}</dd></div>
             <div v-if="place.price"><dt>Стоимость посещения</dt><dd>{{ place.price }}</dd></div>
-            <div v-if="place.phone"><dt>Телефон</dt><dd><a :href="phoneUrl">{{ place.phone }}</a></dd></div>
-            <div v-if="website"><dt>Сайт / соцсеть</dt><dd><a :href="website" target="_blank" rel="noopener noreferrer">{{ websiteLabel }}<MdiIcon name="arrow-top-right" size="16px" /></a></dd></div>
+            <div v-if="place.phone"><dt>Телефон</dt><dd><a class="public-action" :href="phoneUrl">{{ place.phone }}</a></dd></div>
+            <div v-if="website"><dt>Сайт / соцсеть</dt><dd><a class="public-action" :class="{ 'public-action--secondary': place.phone }" :href="website" target="_blank" rel="noopener noreferrer">{{ websiteLabel }}<MdiIcon name="arrow-top-right" size="16px" /></a></dd></div>
           </dl>
         </aside>
       </div>
@@ -151,19 +154,18 @@ useHead(computed(() => ({
 .place-detail__prose :deep(p:last-child) { margin-bottom: 0; }
 .place-detail__prose :deep(img) { max-width: 100%; height: auto; }
 .place-detail__prose :deep(iframe) { max-width: 100%; }
-.place-detail__prose :deep(a), .place-detail__facts a, .place-detail__map-link { color: #197c9e; }
+.place-detail__prose :deep(a) { color: #197c9e; }
+.place-detail__map-actions { margin-top: 24px; }
 .place-detail__location { padding: 2px 0 28px; }
 .place-detail__address { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
 .place-detail__address :deep(.mdi-icon) { flex-shrink: 0; color: #6b8c94; margin-top: 3px; }
 .place-detail__coordinates { color: #778086; margin: 9px 0 0; font-size: 13px; overflow-wrap: anywhere; }
-.place-detail__directions { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 12px 18px; min-height: 48px; border-radius: 14px; background: #ff6600; color: white; font-size: 16px; font-weight: 500; margin-top: 24px; }
-.place-detail__directions:hover { background: #e95d00; color: white; }
-.place-detail__map-link { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 13px 0 0; font-size: 14px; }
+
 .place-detail__facts { margin: 0; }
 .place-detail__facts > div { padding: 20px 0; border-top: 1px solid #e7ebed; }
 .place-detail__facts dt { color: #778086; font-size: 14px; margin-bottom: 6px; }
 .place-detail__facts dd { margin: 0; font-size: 16px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
-.place-detail__facts a { display: inline-flex; align-items: center; gap: 8px; }
+
 .place-detail__trip { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e7ebed; color: #434343; font-size: 16px; line-height: 1.5; }
 .place-detail__trip :deep(.mdi-icon) { flex-shrink: 0; color: #197c9e; }
 .place-detail a:focus-visible { outline: 3px solid #ff6600; outline-offset: 4px; }

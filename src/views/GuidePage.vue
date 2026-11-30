@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { ref, watch, computed } from 'vue'
 import BackButtonAdaptive from '../components/BackButtonAdaptive.vue'
 import { useRoute } from 'vue-router'
@@ -107,7 +108,7 @@ useHead(computed(() => ({
     <div v-if="loading" class="guide-detail__loading" role="status"><a-spin /><span>Загружаем профиль гида…</span></div>
     <section v-else-if="loadError" class="guide-detail__error" role="alert">
       <h1>Профиль недоступен</h1><p>{{ loadError }}</p>
-      <a-button v-if="guideId" type="primary" @click="loadGuide">Попробовать ещё раз</a-button>
+      <a-button class="public-action" v-if="guideId" type="primary" @click="loadGuide">Попробовать ещё раз</a-button>
       <router-link to="/guides" class="guide-detail__catalog-link">Все гиды</router-link>
     </section>
     <template v-else-if="guide">
@@ -130,9 +131,9 @@ useHead(computed(() => ({
           <div class="guide-detail__contacts">
             <h2>Связаться с гидом</h2>
             <p class="guide-detail__hint">{{ hasContacts ? 'Уточните маршрут и детали экскурсии напрямую.' : 'Гид пока не указал контакты для связи.' }}</p>
-            <a v-if="phoneLink" class="guide-detail__phone" :href="`tel:${phoneLink}`"><MdiIcon name="phone-outline" size="20px" />{{ guide.phone }}</a>
-            <a v-if="guide.email" :href="emailLink"><MdiIcon name="email-outline" size="20px" /><span>{{ guide.email }}</span></a>
-            <a v-if="socialLink" :href="socialLink" target="_blank" rel="noopener noreferrer"><MdiIcon name="open-in-new" size="20px" /><span>{{ guide.socialMedia }}</span></a>
+            <a v-if="phoneLink" class="public-action guide-detail__phone" :href="`tel:${phoneLink}`"><MdiIcon name="phone-outline" size="20px" />{{ guide.phone }}</a>
+            <a class="public-action" :class="{ 'public-action--secondary': phoneLink }" v-if="guide.email" :href="emailLink"><MdiIcon name="email-outline" size="20px" /><span>{{ guide.email }}</span></a>
+            <a class="public-action" :class="{ 'public-action--secondary': phoneLink || guide.email }" v-if="socialLink" :href="socialLink" target="_blank" rel="noopener noreferrer"><MdiIcon name="open-in-new" size="20px" /><span>{{ guide.socialMedia }}</span></a>
             <p v-else-if="guide.socialMedia" class="guide-detail__social-text">{{ guide.socialMedia }}</p>
           </div>
         </div>
@@ -147,14 +148,14 @@ useHead(computed(() => ({
       <section class="guide-detail__section" :aria-busy="excursionsLoading">
         <div class="guide-detail__section-heading"><h2>Экскурсии с гидом</h2><span v-if="excursions.length">{{ excursions.length }}</span></div>
         <p v-if="excursionsLoading" role="status">Загружаем экскурсии…</p>
-        <div v-else-if="excursionsError" role="alert"><p>Не удалось загрузить экскурсии гида.</p><a-button @click="loadExcursions()">Попробовать ещё раз</a-button></div>
+        <div v-else-if="excursionsError" role="alert"><p>Не удалось загрузить экскурсии гида.</p><a-button class="public-action" @click="loadExcursions()">Попробовать ещё раз</a-button></div>
         <div v-else-if="sortedExcursions.length" class="guide-detail__excursions">
           <router-link v-for="excursion in sortedExcursions" :key="excursion._id" :id="excursion._id" class="guide-detail__card" :to="{ path: '/excursion', query: { _id: excursion._id } }">
             <div class="guide-detail__card-image"><img v-if="excursion.images?.[0]" :src="excursion.images[0]" alt="" loading="lazy" @error="$event.target.style.visibility = 'hidden'" /><MdiIcon v-else name="image-outline" size="32px" /></div>
             <div class="guide-detail__card-content"><h3>{{ excursion.name || 'Экскурсия' }}</h3><p v-if="excursion.excursionType?.type || excursion.duration">{{ [excursion.excursionType?.type, excursion.duration].filter(Boolean).join(' · ') }}</p><strong>{{ priceLabel(excursion) }}</strong><span class="guide-detail__card-date">{{ hasFutureDates(excursion) ? 'Есть ближайшие даты' : 'Даты уточняйте у гида' }}</span></div>
           </router-link>
         </div>
-        <div v-else class="guide-detail__empty"><p>У гида пока нет опубликованных экскурсий.</p><router-link to="/excursions">Посмотреть все экскурсии <span aria-hidden="true">→</span></router-link></div>
+        <div v-else class="guide-detail__empty"><p>У гида пока нет опубликованных экскурсий.</p><router-link class="public-action" to="/excursions">Посмотреть все экскурсии <span aria-hidden="true">→</span></router-link></div>
       </section>
     </template>
   </article>
@@ -181,10 +182,11 @@ useHead(computed(() => ({
 .guide-detail__contacts { border-top: 1px solid #e7ebed; padding-top: 24px; }
 .guide-detail__contacts h2 { font-size: 21px; margin-bottom: 8px; }
 .guide-detail__hint { color: #687579; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
-.guide-detail__contacts a { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; min-height: 44px; color: #476b76; overflow-wrap: anywhere; }
+
 .guide-detail__contacts a span { min-width: 0; }
+.guide-detail__contacts > .public-action { margin: 0 8px 12px 0; }
 .guide-detail__contacts :deep(.mdi-icon) { flex-shrink: 0; }
-.guide-detail__contacts .guide-detail__phone { font-size: 20px; font-weight: 500; color: #434343; }
+
 .guide-detail__social-text { overflow-wrap: anywhere; white-space: pre-line; }
 .guide-detail__section { border-top: 1px solid #e7ebed; padding: 28px 0; margin-top: 12px; }
 .guide-detail__about { margin-top: 38px; }

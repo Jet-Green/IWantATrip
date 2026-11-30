@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { ref, watch, onBeforeUnmount, reactive, computed } from "vue";
 import VueDatePicker from '@vuepic/vue-datepicker';
 import { useShare } from '@vueuse/core'
@@ -9,7 +10,6 @@ import BuyExcursionDates from "../components/BuyExcursionDates.vue";
 import BuyExcursionDialog from "../components/BuyExcursionDialog.vue";
 import TripGallery from "../components/trip/TripGallery.vue";
 import { useHead } from "@unhead/vue";
-
 
 import { useRoute, useRouter } from "vue-router";
 import { useExcursion } from "../stores/excursion.js";
@@ -76,7 +76,6 @@ const firstImage = computed(() => (excursion.value.images || []).find(image => t
 
 const options = computed(() => ({ url: link.value, title: excursion.value.name }))
 
-
 useHead(computed(() => ({
   title: excursion.value?.name,
   meta: [
@@ -104,8 +103,6 @@ useHead(computed(() => ({
   ],
   link: [{ rel: "canonical", href: link.value }],
 })));
-
-
 
 const { isSupported, share } = useShare(options)
 
@@ -232,7 +229,7 @@ onBeforeUnmount(() => { loadVersion++ })
           <div v-if="typeLabels.length" class="excursion-detail__types"><span v-for="label in typeLabels" :key="label">{{ label }}</span></div>
           <h1>{{ excursion.name }}</h1>
         </div>
-        <button v-if="isSupported" type="button" class="excursion-detail__share" @click="startShare" aria-label="Поделиться экскурсией">
+        <button v-if="isSupported" type="button" class="public-action public-action--secondary excursion-detail__share" @click="startShare" aria-label="Поделиться экскурсией">
           <MdiIcon name="share-variant-outline" size="21px" /><span>Поделиться</span>
         </button>
       </header>
@@ -252,7 +249,7 @@ onBeforeUnmount(() => { loadVersion++ })
             </dl>
           </div>
           <p class="excursion-detail__booking-note"><strong>{{ hasDates ? 'По расписанию' : 'На заказ' }}</strong><span v-if="!hasDates && deadlineLabel">Срок подачи заявки: {{ deadlineLabel }}</span><span v-else-if="hasDates">Выберите дату и время в расписании.</span></p>
-          <a-button type="primary" class="excursion-detail__cta" @click="chooseExcursion">{{ hasDates ? 'Выбрать дату и время' : 'Заказать экскурсию' }}<MdiIcon name="arrow-right" size="20px" /></a-button>
+          <a-button type="primary" class="public-action excursion-detail__cta" @click="chooseExcursion">{{ hasDates ? 'Выбрать дату и время' : 'Заказать экскурсию' }}<MdiIcon name="arrow-right" size="20px" /></a-button>
           <p v-if="!hasDates && !userStore.isAuth" class="excursion-detail__auth-note">Для заявки потребуется вход или регистрация</p>
         </aside>
       </div>
@@ -264,7 +261,7 @@ onBeforeUnmount(() => { loadVersion++ })
             <h2 id="excursion-schedule-title">{{ hasDates ? 'Даты и время' : 'Экскурсия на заказ' }}</h2>
             <template v-if="!hasDates">
               <p>Экскурсия проводится по заявкам.<template v-if="deadlineLabel"> Срок подачи заявки: {{ deadlineLabel }}</template></p>
-              <a-button type="primary" class="excursion-detail__cta excursion-detail__cta--inline" @click="chooseExcursion">Оставить заявку</a-button>
+              <a-button type="primary" class="public-action excursion-detail__cta excursion-detail__cta--inline" @click="chooseExcursion">Оставить заявку</a-button>
             </template>
             <template v-else><p class="excursion-detail__schedule-hint">Выберите удобное время, чтобы перейти к оформлению.</p><BuyExcursionDates :max-people="excursion.maxPeople" :excursionId="excursion._id" :buy="buy" @buy-excursion="openBuyDialog" /></template>
             <BuyExcursionDialog :key="excursion._id" :selectedDate="selectedDate" :excursion="excursion" @close="closeBuyDialog" />
@@ -321,10 +318,11 @@ onBeforeUnmount(() => { loadVersion++ })
 .excursion-detail { max-width: 1240px; width: calc(100% - 80px); margin: 0 auto 72px; color: #434343; }
 .excursion-detail__error { padding: 24px 0 80px; }
 .excursion-detail__loading { display: grid; place-items: center; min-height: 50vh; }
-.excursion-detail__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 18px 0 28px; }
+.excursion-detail__header {
+  flex-wrap: wrap; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin: 18px 0 28px; }
 .excursion-detail h1 { margin: 10px 0 0; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.17; font-weight: 600; color: #434343; overflow-wrap: anywhere; }
 .excursion-detail__types { display: flex; flex-wrap: wrap; gap: 6px 16px; color: #667479; font-size: 14px; }
-.excursion-detail__share { display: flex; align-items: center; gap: 8px; flex-shrink: 0; padding: 10px 0 10px 12px; background: transparent; border: 0; color: #53656b; font: inherit; cursor: pointer; }
+
 .excursion-detail__hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; }
 .excursion-detail__booking { padding: 2px 0 0; }
 .excursion-detail__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; padding-bottom: 24px; }
@@ -341,8 +339,8 @@ onBeforeUnmount(() => { loadVersion++ })
 .excursion-detail__prices dd { margin: 0; white-space: nowrap; font-weight: 500; }
 .excursion-detail__booking-note { margin: 20px 0 16px; font-size: 14px; line-height: 1.6; color: #687579; }
 .excursion-detail__booking-note strong { display: block; color: #434343; font-weight: 500; }
-.excursion-detail__cta { width: 100%; height: auto; min-height: 48px; white-space: normal; display: flex; align-items: center; justify-content: center; gap: 12px; border-radius: 14px; font-size: 16px; font-weight: 500; padding: 12px 18px; }
-.excursion-detail__cta--inline { width: auto; margin-top: 20px; }
+
+.excursion-detail__cta--inline { margin-top: 20px; }
 .excursion-detail__auth-note { font-size: 12px; text-align: center; color: #7a858a; margin: 10px 0 0; }
 .excursion-detail__content { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; margin-top: 38px; }
 .excursion-detail__section { padding: 28px 0; border-top: 1px solid #e7ebed; }
@@ -365,7 +363,7 @@ onBeforeUnmount(() => { loadVersion++ })
   .excursion-detail__types { font-size: 12px; gap: 4px 10px; }
   .excursion-detail h1 { font-size: 30px; line-height: 1.2; }
   .excursion-detail__share { padding: 0; margin-top: 4px; }
-  .excursion-detail__share span { display: none; }
+
   .excursion-detail__hero, .excursion-detail__content { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .excursion-detail__facts { padding: 0 0 22px; gap: 18px 20px; }
   .excursion-detail__content { margin-top: 28px; gap: 0; }
