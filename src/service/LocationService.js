@@ -4,6 +4,9 @@ export default {
     fetchLocations() {
         return $api.get('/location/get-all')
     },
+    fetchLocation(id) {
+        return $api.get(`/location/get-by-id/${encodeURIComponent(id)}`, { headers: { 'Cache-Control': 'no-cache' } })
+    },
     searchLocation(r) {
         return $api.get(`/location/search?name=${r}`)
     },

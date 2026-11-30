@@ -5,6 +5,8 @@ import PaymentService from '../service/PaymentService'
 import YookassaService from '../service/YookassaService'
 import TinkoffLogo from "../assets/images/tinkofflogo.svg"
 import PlaceCard from "../components/cards/PlaceCard.vue";
+import TripGallery from "../components/trip/TripGallery.vue";
+import TripProgram from "../components/trip/TripProgram.vue";
 
 import { useRoute, useRouter } from "vue-router";
 
@@ -50,7 +52,6 @@ let selectedDate = ref({});
 let selectedStartLocation = ref();
 let isInWaitingList = ref(false)
 let touristsList = ref([]);
-let activeKey = ref(null)
 let additionalServices = ref([])
 let show = ref(false)
 let transportDialog = ref(false)
@@ -150,9 +151,6 @@ const clearData = (dateNumber) => {
     return formatTripDate(dateNumber, trip.value?.timezoneOffset)
 };
 
-function getImg(index) {
-    return trip.value.images[index];
-}
 
 
 let buyTripDialog = () => {
@@ -683,36 +681,17 @@ onMounted(async () => {
         <BackButton :backRoute="backRoute" v-if="!isHistory" />
         <BackButton v-if="isHistory" />
         <a-row class="justify-center d-flex">
-            <a-col :xs="22" :xl="16" class="mb-32">
-                <h2 class="ma-0">{{ trip.name }}</h2>
-                <p><i> {{ trip.offer }}</i> </p>
+            <a-col :xs="22" :xl="18" class="mb-32 trip-detail">
+                <h1 class="trip-detail__title">{{ trip.name }}</h1>
+                <p class="trip-detail__offer">{{ trip.offer }}</p>
 
                 <a-spin v-if="!trip._id" size="large"></a-spin>
-                <a-row v-if="trip._id" :gutter="[12, 12]" class="text justify-center d-flex">
+                <a-row v-if="trip._id" :gutter="[12, 12]" class="text justify-center d-flex trip-detail__body">
 
                     <a-col :xs="24" :md="12">
-                        <a-carousel arrows dots-class="slick-dots slick-thumb">
-                            <template #customPaging="props">
-                                <a>
-                                    <img :src="getImg(props.i)" alt="not found" />
-                                </a>
-                            </template>
-                            <div v-for="(item, i) in trip.images" :key="i">
-                                <img :src="item" alt="not found" srcset="" />
-                            </div>
-                            <template #prevArrow>
-                                <div class="custom-slick-arrow" style="left: 10px; z-index: 1">
-                                    <MdiIcon name="chevron-left" size="48px" />
-                                </div>
-                            </template>
-                            <template #nextArrow>
-                                <div class="custom-slick-arrow" style="right: 10px">
-                                    <MdiIcon name="chevron-right" size="48px" />
-                                </div>
-                            </template>
-                        </a-carousel>
+                        <TripGallery :images="trip.images" :name="trip.name" />
                     </a-col>
-                    <a-col :xs="24" :md="12" class="pa-8">
+                    <a-col :xs="24" :md="12" class="trip-detail__booking">
 
                         <div style="float: right;">
                             <MdiIcon style="opacity: 0.7; cursor: pointer;" @click="print()" name="printer" size="24px"
@@ -931,15 +910,8 @@ onMounted(async () => {
                         </router-link>
                         <span v-html="trip.description"></span>
                     </a-col>
-                    <a-col :xs="24" v-if="trip.dayByDayDescription.length">
-                        <b>Программа по дням:</b>
-                        <a-collapse v-model:activeKey="activeKey">
-                            <a-collapse-panel v-for="day, index in trip.dayByDayDescription" :key="index" key="1"
-                                :header="`${datePlugin.excursions.getNumeralDay(index)} день`">
-                                <span v-html="day"></span>
-                            </a-collapse-panel>
-
-                        </a-collapse>
+                    <a-col :xs="24">
+                        <TripProgram :days="trip.dayByDayDescription" />
                     </a-col>
                     <a-divider class="ma-0"></a-divider>
                     <a-col :xs="24" v-if="trip.includedInPrice" class="mb-4">
@@ -1397,56 +1369,14 @@ onMounted(async () => {
     cursor: pointer;
 }
 
-img {
-    width: 100%;
-    aspect-ratio: 270/175;
-    object-fit: cover;
-}
-
-// .coster:nth-of-type(1n + 2) {
-//   display: flex;
-// }
-
-.ant-carousel :deep(.slick-dots) {
-    position: relative;
-    height: auto;
-}
-
-.ant-carousel :deep(.slick-slide img) {
-    border: 5px solid #fff;
-    display: block;
-    margin: auto;
-    max-width: 100%;
-}
-
-.ant-carousel :deep(.slick-thumb) {
-    bottom: 0px;
-}
-
-.ant-carousel :deep(.slick-thumb li) {
-    width: 60px;
-    height: 45px;
-}
-
-.ant-carousel :deep(.slick-thumb li img) {
-    width: 100%;
-    // height: 100%;
-    filter: grayscale(100%);
-    display: block;
-}
-
-.ant-carousel :deep(.slick-thumb li.slick-active img) {
-    filter: grayscale(0%);
-}
-
-.ant-carousel :deep(.slick-arrow.custom-slick-arrow) {
-    color: white;
-    line-height: normal;
-    width: 50px;
-    height: 50px;
-    opacity: 1;
-    z-index: 1;
-    top: 40%;
+.trip-detail { max-width: 1240px; }
+.trip-detail__title { font-size: clamp(28px, 3.5vw, 44px); font-weight: 600; line-height: 1.15; color: #434343; margin: 0 0 14px; overflow-wrap: anywhere; }
+.trip-detail__offer { font-size: 18px; line-height: 1.6; color: #687579; margin: 0 0 28px; max-width: 850px; }
+.trip-detail__booking { padding: 8px 10px 16px 28px !important; line-height: 1.75; }
+.trip-detail__booking > div { margin-bottom: 10px; }
+@media (max-width: 767px) {
+    .trip-detail__booking { padding: 20px 6px 8px !important; }
+    .trip-detail__offer { font-size: 16px; margin-bottom: 20px; }
 }
 
 .mdi-printer:hover {
