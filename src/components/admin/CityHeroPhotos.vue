@@ -4,6 +4,7 @@ import { onBeforeRouteLeave } from 'vue-router'
 import { Modal } from 'ant-design-vue'
 import CityHeroImage from '../CityHeroImage.vue'
 import CityHeroVisibilityBulk from './CityHeroVisibilityBulk.vue'
+import CitySummaryEditor from './CitySummaryEditor.vue'
 import LocationService from '../../service/LocationService'
 import { fetchCityHeroPhotos, resolveCityHeroPhoto } from '../../service/cityHeroPhotos'
 import { saveCityHeroPhoto, resetCityHeroPhoto, fetchCityHeroHistory, restoreCityHeroPhoto, setCityHeroVisibility } from '../../service/cityHeroAdminService'
@@ -15,7 +16,9 @@ const selectedId = ref('')
 const loading = ref(true)
 const actionBusy = ref(false)
 const bulkBusy = ref(false)
-const busy = computed(() => actionBusy.value || bulkBusy.value)
+const summaryDirty = ref(false)
+const summaryBusy = ref(false)
+const busy = computed(() => actionBusy.value || bulkBusy.value || summaryBusy.value)
 const ready = ref(false)
 const conflict = ref(false)
 const error = ref('')
@@ -149,13 +152,17 @@ async function load() {
     error.value = errorMessage(err, 'Не удалось загрузить редактор. Проверьте соединение и повторите загрузку.')
   } finally { loading.value = false }
 }
+function applySummary({ id, summary }) {
+  const location = locations.value.find(item => item._id === id)
+  if (location) location.summary = summary
+}
 function confirmDiscard(action) {
-  if (!dirty.value) return action()
-  Modal.confirm({ title: 'Отменить несохранённые изменения?', content: 'Черновик и выбранный файл будут потеряны.', okText: 'Отменить изменения', cancelText: 'Продолжить редактирование', onOk: action })
+  if (!dirty.value && !summaryDirty.value) return action()
+  Modal.confirm({ title: 'Отменить несохранённые изменения?', content: 'Несохранённые изменения и выбранный файл будут потеряны.', okText: 'Отменить изменения', cancelText: 'Продолжить редактирование', onOk: action })
 }
 function selectLocation(id) {
   if (id === selectedId.value || busy.value) return
-  confirmDiscard(() => { selectedId.value = id; fillDraft(); error.value = ''; notice.value = ''; loadHistory() })
+  confirmDiscard(() => { selectedId.value = id; summaryDirty.value = false; fillDraft(); error.value = ''; notice.value = ''; loadHistory() })
 }
 function chooseFile(event) {
   const file = event.target.files?.[0]
@@ -318,11 +325,11 @@ async function restoreVersion(entry) {
   } catch (err) { error.value = errorMessage(err, 'Не удалось вернуть версию. Черновик оставлен на экране. Повторите попытку.') }
   finally { actionBusy.value = false }
 }
-function beforeUnload(event) { if (dirty.value || busy.value) { event.preventDefault(); event.returnValue = '' } }
+function beforeUnload(event) { if (dirty.value || summaryDirty.value || busy.value) { event.preventDefault(); event.returnValue = '' } }
 onBeforeRouteLeave(() => {
   if (busy.value) return false
-  if (!dirty.value) return true
-  return new Promise(resolve => Modal.confirm({ title: 'Уйти без сохранения?', content: 'Изменения фона будут потеряны.', okText: 'Уйти', cancelText: 'Остаться', onOk: () => resolve(true), onCancel: () => resolve(false) }))
+  if (!dirty.value && !summaryDirty.value) return true
+  return new Promise(resolve => Modal.confirm({ title: 'Уйти без сохранения?', content: 'Несохранённые изменения фона и описания будут потеряны.', okText: 'Уйти', cancelText: 'Остаться', onOk: () => resolve(true), onCancel: () => resolve(false) }))
 })
 onMounted(() => { load(); window.addEventListener('beforeunload', beforeUnload) })
 onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListener('beforeunload', beforeUnload) })
@@ -332,8 +339,8 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
   <section class="hero-editor" aria-labelledby="hero-editor-title">
     <div class="editor-heading">
       <div>
-        <h2 id="hero-editor-title">Фоны городов</h2>
-        <p class="muted">Фотографии на главной странице</p>
+        <h2 id="hero-editor-title">Фоны и описания городов</h2>
+        <p class="muted">Фотографии и тексты на главной странице</p>
       </div>
       <span v-if="ready" class="photo-count">
         {{ photoCount }} из {{ locations.length }} с фото
@@ -394,6 +401,15 @@ onBeforeUnmount(() => { historyRequest++; clearFile(); window.removeEventListene
             {{ imageUrl ? 'Заменить фото' : 'Выбрать фотографию' }}
           </a-button>
         </div>
+        <CitySummaryEditor
+          v-if="currentLocation"
+          :key="selectedId"
+          :location="currentLocation"
+          :disabled="actionBusy || bulkBusy"
+          @dirty="summaryDirty = $event"
+          @busy="summaryBusy = $event"
+          @saved="applySummary"
+        />
         <div v-if="currentLocation" class="photo-form">
           <div class="visibility-toolbar">
             <a-tag :color="currentHidden ? 'orange' : 'green'" data-testid="hero-visibility-status">{{ currentHidden ? 'Фото скрыто с главной' : (currentPhoto ? 'Фото показано на главной' : 'На главной стандартный фон') }}</a-tag>

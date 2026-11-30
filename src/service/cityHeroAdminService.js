@@ -29,3 +29,8 @@ export async function setCityHeroVisibility(id, hidden, revision) {
   const response = await $api.put(`/location/city-hero/${encodeURIComponent(id)}/visibility`, { hidden, revision })
   return response.data
 }
+
+export async function saveCitySummary(id, summary, expectedSummary) {
+  const response = await $api.put(`/location/city-summary/${encodeURIComponent(id)}`, { summary, expectedSummary })
+  return response.data
+}

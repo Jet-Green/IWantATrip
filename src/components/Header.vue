@@ -94,7 +94,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <a-layout-header :class="{ 'home-header': route.path === '/' }" :style="{ position: 'fixed', zIndex: 999, width: '100%', background: 'transparent' }">
+  <a-layout-header :class="{ 'home-header': route.path === '/' && locationStore.location?._id }" :style="{ position: 'fixed', zIndex: 999, width: '100%', background: 'transparent' }">
     <a-row type="flex" justify="center">
       <a-col :span="22">
         <a-row type="flex" justify="space-between">
