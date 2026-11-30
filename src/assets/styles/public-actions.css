@@ -33,10 +33,27 @@
 .public-action.public-action:not(:disabled):not(.ant-btn-loading):active { background: #e95d00; color: #fff; }
 .public-action.public-action--secondary:not(:disabled):not(.ant-btn-loading):hover,
 .public-action.public-action--secondary:not(:disabled):not(.ant-btn-loading):active { background: #49acc9; }
-.public-action.public-action:focus-visible { outline: 3px solid #197c9e; outline-offset: 4px; }
+.public-action.public-action:focus-visible { outline: 3px solid #ff6600; outline-offset: 4px; }
 .public-action.public-action:disabled,
 .public-action.public-action.ant-btn-loading { opacity: .55; cursor: default; }
 .public-action > svg,
 .public-action > .mdi-icon { flex-shrink: 0; }
 .public-action > span { min-width: 0; }
 .public-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.public-action.public-action--compact {
+  min-height: 44px;
+  padding: 8px 16px;
+}
+
+a.public-text-link,
+.public-rich-text a {
+  color: #ff6600;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+a.public-text-link:hover,
+.public-rich-text a:hover { color: #c44e00; }
+a.public-text-link:focus-visible,
+.public-rich-text a:focus-visible { outline: 2px solid #ff6600; outline-offset: 3px; }

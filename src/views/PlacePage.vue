@@ -105,8 +105,8 @@ useHead(computed(() => ({
           <p v-if="place.shortDescription" class="place-detail__intro">{{ place.shortDescription }}</p>
           </div>
         <div class="place-detail__story">
-          <section v-if="description" class="place-detail__section"><h2>О месте</h2><div class="place-detail__prose" v-html="description"></div></section>
-          <section v-if="advices" class="place-detail__section"><h2>Советы туристам</h2><div class="place-detail__prose" v-html="advices"></div></section>
+          <section v-if="description" class="place-detail__section"><h2>О месте</h2><div class="place-detail__prose public-rich-text" v-html="description"></div></section>
+          <section v-if="advices" class="place-detail__section"><h2>Советы туристам</h2><div class="place-detail__prose public-rich-text" v-html="advices"></div></section>
           <section v-if="trips.length" class="place-detail__section">
             <h2>Посетить с туром</h2>
             <RouterLink v-for="trip in trips" :key="trip._id" :to="{ path: '/trip', query: { _id: trip._id, history: 'true' } }" class="place-detail__trip">{{ trip.name }}<MdiIcon name="arrow-right" size="20px" /></RouterLink>
@@ -125,8 +125,8 @@ useHead(computed(() => ({
           <dl class="place-detail__facts">
             <div v-if="place.openingHours"><dt>Часы работы</dt><dd>{{ place.openingHours }}</dd></div>
             <div v-if="place.price"><dt>Стоимость посещения</dt><dd>{{ place.price }}</dd></div>
-            <div v-if="place.phone"><dt>Телефон</dt><dd><a class="public-action" :href="phoneUrl">{{ place.phone }}</a></dd></div>
-            <div v-if="website"><dt>Сайт / соцсеть</dt><dd><a class="public-action" :class="{ 'public-action--secondary': place.phone }" :href="website" target="_blank" rel="noopener noreferrer">{{ websiteLabel }}<MdiIcon name="arrow-top-right" size="16px" /></a></dd></div>
+            <div v-if="place.phone"><dt>Телефон</dt><dd><a class="public-text-link" :href="phoneUrl">{{ place.phone }}</a></dd></div>
+            <div v-if="website"><dt>Сайт / соцсеть</dt><dd><a class="public-text-link" :href="website" target="_blank" rel="noopener noreferrer">{{ websiteLabel }}</a></dd></div>
           </dl>
         </aside>
       </div>
@@ -154,11 +154,10 @@ useHead(computed(() => ({
 .place-detail__prose :deep(p:last-child) { margin-bottom: 0; }
 .place-detail__prose :deep(img) { max-width: 100%; height: auto; }
 .place-detail__prose :deep(iframe) { max-width: 100%; }
-.place-detail__prose :deep(a) { color: #197c9e; }
 .place-detail__map-actions { margin-top: 24px; }
 .place-detail__location { padding: 2px 0 28px; }
 .place-detail__address { display: flex; align-items: flex-start; gap: 10px; margin: 0; font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
-.place-detail__address :deep(.mdi-icon) { flex-shrink: 0; color: #6b8c94; margin-top: 3px; }
+.place-detail__address :deep(.mdi-icon) { flex-shrink: 0; color: #666; margin-top: 3px; }
 .place-detail__coordinates { color: #778086; margin: 9px 0 0; font-size: 13px; overflow-wrap: anywhere; }
 
 .place-detail__facts { margin: 0; }
@@ -167,7 +166,7 @@ useHead(computed(() => ({
 .place-detail__facts dd { margin: 0; font-size: 16px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
 
 .place-detail__trip { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 0; border-bottom: 1px solid #e7ebed; color: #434343; font-size: 16px; line-height: 1.5; }
-.place-detail__trip :deep(.mdi-icon) { flex-shrink: 0; color: #197c9e; }
+.place-detail__trip :deep(.mdi-icon) { flex-shrink: 0; color: #ff6600; }
 .place-detail a:focus-visible { outline: 3px solid #ff6600; outline-offset: 4px; }
 @media (max-width: 900px) { .place-detail { width: calc(100% - 48px); } .place-detail__layout { gap: 26px; } }
 @media (max-width: 700px) {

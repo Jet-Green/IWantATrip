@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { ref, computed, onMounted, getCurrentInstance, watch, reactive, nextTick } from "vue";
 import _ from 'lodash'
 import PaymentService from '../service/PaymentService'
@@ -843,19 +844,19 @@ onMounted(async () => {
                             </div>
                         </div>
 
-                        <div class="d-flex justify-start mt-8 mb-8" v-if="trip.maxPeople -
+                        <div class="public-actions mt-8 mb-8" v-if="trip.maxPeople -
                             getCustomersCount(selectedDate.billsList) -
                             selectedDate.selectedCosts.reduce((acc, cost) => {
                                 return acc + cost.count;
                             }, 0) >
                             0
                         ">
-                            <a-button type="primary" class="lets_go_btn" style="display: flex; justify-content: center"
+                            <a-button type="primary" class="public-action"
                                 @click="buyTripDialog()">
                                 Купить
                             </a-button>
-                            <a-button v-if="!isCurrentLocationMatchStart" class="ml-8"
-                                @click="transportDialog = !transportDialog" style="border-radius: 20px;">
+                            <a-button v-if="!isCurrentLocationMatchStart" class="public-action public-action--secondary"
+                                :aria-expanded="transportDialog" @click="transportDialog = !transportDialog">
                                 {{ transportDialog ? 'Скрыть' : 'Как добраться' }}
                             </a-button>
                         </div>

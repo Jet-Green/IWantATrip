@@ -328,7 +328,7 @@ onBeforeUnmount(() => { loadVersion++ })
 .excursion-detail__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; padding-bottom: 24px; }
 .excursion-detail__facts > div { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
 .excursion-detail__facts > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
-.excursion-detail__facts :deep(.mdi-icon) { color: #6b8c94; flex-shrink: 0; }
+.excursion-detail__facts :deep(.mdi-icon) { color: #666; flex-shrink: 0; }
 .excursion-detail__facts span { display: block; color: #778086; font-size: 13px; line-height: 1.5; margin-bottom: 3px; }
 .excursion-detail__facts strong { display: block; font-size: 16px; line-height: 1.5; font-weight: 500; overflow-wrap: anywhere; }
 .excursion-detail__price-block { border-top: 1px solid #e7ebed; padding-top: 19px; }
@@ -341,7 +341,7 @@ onBeforeUnmount(() => { loadVersion++ })
 .excursion-detail__booking-note strong { display: block; color: #434343; font-weight: 500; }
 
 .excursion-detail__cta--inline { margin-top: 20px; }
-.excursion-detail__auth-note { font-size: 12px; text-align: center; color: #7a858a; margin: 10px 0 0; }
+.excursion-detail__auth-note { font-size: 12px; color: #7a858a; margin: 10px 0 0; }
 .excursion-detail__content { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; margin-top: 38px; }
 .excursion-detail__section { padding: 28px 0; border-top: 1px solid #e7ebed; }
 .excursion-detail h2 { margin: 0 0 18px; color: #434343; font-size: 24px; line-height: 1.3; font-weight: 500; }

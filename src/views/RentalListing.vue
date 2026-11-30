@@ -1,4 +1,5 @@
 <script setup>
+import '../assets/styles/public-actions.css'
 import { ref, watch, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useAuth } from '../stores/auth'
@@ -50,7 +51,7 @@ watch(() => route.params.id, load, { immediate: true })
         </div>
         <div v-else-if="error || !listing" class="rental-listing__state" role="alert">
           <h1 class="rental-listing__title">{{ error || 'Объект не найден.' }}</h1>
-          <a-button type="primary" class="lets_go_btn" @click="load">Повторить</a-button>
+          <a-button type="primary" class="public-action" @click="load">Повторить</a-button>
         </div>
         <template v-else>
           <h1 class="rental-listing__title">{{ listing.title }}</h1>
@@ -81,7 +82,7 @@ watch(() => route.params.id, load, { immediate: true })
             <aside class="rental-listing__booking" aria-label="Условия аренды">
               <div class="rental-listing__action">
                 <p class="rental-listing__price"><b>{{ rentalPrice(listing.pricePerDay) }}</b><span> / сутки</span></p>
-                <a-button type="primary" class="lets_go_btn" :href="bookingUrl">Забронировать</a-button>
+                <a-button type="primary" class="public-action" :href="bookingUrl">Забронировать</a-button>
               </div>
               <div v-if="selectedPeriod || requestedUnits" class="rental-listing__selection">
                 <h2>Ваш выбор</h2>
@@ -136,9 +137,7 @@ watch(() => route.params.id, load, { immediate: true })
   &__selection dt, &__terms dt { font-weight: 400; color: #625f55; }
   &__selection dd, &__terms dd { flex-shrink: 0; margin: 0; font-weight: 600; }
   &__action { margin-bottom: 24px; }
-  &__action .ant-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: auto; min-height: 50px; padding: 12px 16px; border-color: #ff6600; border-radius: 15px; background: #ff6600; color: #fff; font-size: 16px; font-weight: 600; white-space: normal; }
-  &__action .ant-btn:hover { background: #e65c00; border-color: #e65c00; transform: none; }
-  &__action .ant-btn:focus-visible { outline: 3px solid #239fca; outline-offset: 3px; }
+  &__action .public-action { width: 100%; }
   &__note { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid #e5e0cb; color: #625f55; font-size: 13px; line-height: 1.6; }
   &__state { padding: 40px 16px; border-radius: 16px; background: #f4f1e8; text-align: center; }
   &__state .rental-listing__title { font-size: 22px; }

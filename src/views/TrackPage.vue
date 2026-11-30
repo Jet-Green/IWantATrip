@@ -272,6 +272,7 @@ function initMap(current) {
         const anchor = document.createElement("a");
         anchor.href = `/place?_id=${encodeURIComponent(place._id)}`;
         anchor.textContent = "Открыть место";
+        anchor.className = "public-text-link";
         content.append(anchor);
       }
       const marker = new maplibregl.Marker({ element: button })
@@ -431,7 +432,7 @@ onBeforeUnmount(() => {
           <h2>О маршруте</h2>
           <div
             v-if="description"
-            class="track-detail__prose"
+            class="track-detail__prose public-rich-text"
             v-html="description"
           ></div>
           <p v-else class="track-detail__muted">
@@ -460,7 +461,7 @@ onBeforeUnmount(() => {
         </div>
       </div>
       <section v-else-if="description" class="track-detail__description">
-        <div class="track-detail__prose" v-html="description"></div>
+        <div class="track-detail__prose public-rich-text" v-html="description"></div>
       </section>
       <div class="track-detail__journey">
         <section id="track-stops" class="track-detail__stops">
@@ -495,7 +496,7 @@ onBeforeUnmount(() => {
                 </p>
                 <div class="track-detail__stop-actions">
                   <button
-                    class="public-action public-action--secondary"
+                    class="public-action public-action--secondary public-action--compact"
                     v-if="coordinates(place)"
                     type="button"
                     :disabled="!mapReady"
@@ -519,7 +520,7 @@ onBeforeUnmount(() => {
           <div class="track-detail__map-heading">
             <h2>Маршрут на карте</h2>
             <button
-              class="public-action public-action--secondary"
+              class="public-action public-action--secondary public-action--compact"
               v-if="mappedPlaces.length"
               type="button"
               :disabled="!mapReady"
@@ -536,7 +537,7 @@ onBeforeUnmount(() => {
             ></div>
             <button
               type="button"
-              class="public-action public-action--secondary track-detail__location"
+              class="public-action public-action--secondary public-action--compact track-detail__location"
               :disabled="locating || !mapReady"
               @click="getUserLocation"
             >
@@ -733,7 +734,7 @@ onBeforeUnmount(() => {
   flex-shrink: 0;
   border: 1px solid #cbd8da;
   border-radius: 50%;
-  color: #536f76;
+  color: #555;
   background: white;
   font-size: 14px;
   font-weight: 500;
@@ -801,7 +802,7 @@ onBeforeUnmount(() => {
   position: relative;
   border-radius: 32px 16px 32px 16px;
   overflow: hidden;
-  background: #edf1ed;
+  background: #f5f5f5;
 }
 .track-detail__map {
   height: 100%;

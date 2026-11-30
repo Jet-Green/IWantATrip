@@ -131,10 +131,18 @@ useHead(computed(() => ({
           <div class="guide-detail__contacts">
             <h2>Связаться с гидом</h2>
             <p class="guide-detail__hint">{{ hasContacts ? 'Уточните маршрут и детали экскурсии напрямую.' : 'Гид пока не указал контакты для связи.' }}</p>
-            <a v-if="phoneLink" class="public-action guide-detail__phone" :href="`tel:${phoneLink}`"><MdiIcon name="phone-outline" size="20px" />{{ guide.phone }}</a>
-            <a class="public-action" :class="{ 'public-action--secondary': phoneLink }" v-if="guide.email" :href="emailLink"><MdiIcon name="email-outline" size="20px" /><span>{{ guide.email }}</span></a>
-            <a class="public-action" :class="{ 'public-action--secondary': phoneLink || guide.email }" v-if="socialLink" :href="socialLink" target="_blank" rel="noopener noreferrer"><MdiIcon name="open-in-new" size="20px" /><span>{{ guide.socialMedia }}</span></a>
-            <p v-else-if="guide.socialMedia" class="guide-detail__social-text">{{ guide.socialMedia }}</p>
+            <div v-if="phoneLink || guide.email" class="guide-detail__contact-methods">
+              <a v-if="phoneLink" class="public-action guide-detail__phone" :href="`tel:${phoneLink}`">
+                <MdiIcon name="phone-outline" size="20px" />{{ guide.phone }}
+              </a>
+              <a v-if="guide.email" :class="phoneLink ? 'public-text-link' : 'public-action'" :href="emailLink">
+                {{ guide.email }}
+              </a>
+            </div>
+            <p v-if="guide.socialMedia" class="guide-detail__social-text">
+              <a v-if="socialLink" class="public-text-link" :href="socialLink" target="_blank" rel="noopener noreferrer">{{ socialLink.replace(/^https?:\/\//i, '') }}</a>
+              <template v-else>{{ guide.socialMedia }}</template>
+            </p>
           </div>
         </div>
       </div>
@@ -171,9 +179,9 @@ useHead(computed(() => ({
 .guide-detail h1 { margin: 10px 0 0; color: #434343; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.17; font-weight: 600; overflow-wrap: anywhere; }
 .guide-detail h2 { margin: 0 0 18px; font-size: 24px; font-weight: 500; line-height: 1.3; color: #434343; }
 .guide-detail__hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: start; }
-.guide-detail__portrait { background: #f1f4f3; border-radius: 20px; overflow: hidden; aspect-ratio: 6 / 5; }
+.guide-detail__portrait { background: #f5f5f5; border-radius: 20px; overflow: hidden; aspect-ratio: 6 / 5; }
 .guide-detail__portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.guide-detail__initials { display: grid; place-items: center; height: 100%; color: #6b8c94; font-size: 80px; }
+.guide-detail__initials { display: grid; place-items: center; height: 100%; color: #777; font-size: 80px; }
 .guide-detail__intro { padding-top: 2px; }
 .guide-detail__offer { font-size: 18px; line-height: 1.65; white-space: pre-line; overflow-wrap: anywhere; }
 .guide-detail__facts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
@@ -183,22 +191,20 @@ useHead(computed(() => ({
 .guide-detail__contacts h2 { font-size: 21px; margin-bottom: 8px; }
 .guide-detail__hint { color: #687579; font-size: 14px; line-height: 1.6; margin-bottom: 18px; }
 
-.guide-detail__contacts a span { min-width: 0; }
-.guide-detail__contacts > .public-action { margin: 0 8px 12px 0; }
-.guide-detail__contacts :deep(.mdi-icon) { flex-shrink: 0; }
-
-.guide-detail__social-text { overflow-wrap: anywhere; white-space: pre-line; }
+.guide-detail__contact-methods { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; }
+.guide-detail__social-text { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
+.guide-detail__contact-methods + .guide-detail__social-text { margin-top: 14px; }
 .guide-detail__section { border-top: 1px solid #e7ebed; padding: 28px 0; margin-top: 12px; }
 .guide-detail__about { margin-top: 38px; }
 .guide-detail__about p { max-width: 820px; font-size: 16px; line-height: 1.8; white-space: pre-line; overflow-wrap: anywhere; }
 .guide-detail__directions { display: flex; flex-wrap: wrap; gap: 10px; }
-.guide-detail__directions span { border-radius: 10px; padding: 9px 14px; background: #f2f5f4; color: #53696f; }
+.guide-detail__directions span { border-radius: 10px; padding: 9px 14px; background: #f5f5f5; color: #555; }
 .guide-detail__section-heading { display: flex; align-items: baseline; gap: 12px; }
 .guide-detail__section-heading > span { color: #778086; }
 .guide-detail__excursions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .guide-detail__card { color: #434343; min-width: 0; border: 1px solid #e7ebed; border-radius: 16px; overflow: hidden; transition: border-color .2s; }
-.guide-detail__card:hover { border-color: #8ca7ad; }
-.guide-detail__card-image { aspect-ratio: 3 / 2; background: #f1f4f3; display: flex; align-items: center; justify-content: center; color: #8ca7ad; }
+.guide-detail__card:hover { border-color: #ff6600; }
+.guide-detail__card-image { aspect-ratio: 3 / 2; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #888; }
 .guide-detail__card-image img { width: 100%; height: 100%; object-fit: cover; }
 .guide-detail__card-content { padding: 18px; }
 .guide-detail__card h3 { color: #434343; font-size: 19px; font-weight: 500; line-height: 1.4; margin-bottom: 10px; overflow-wrap: anywhere; }
