@@ -58,7 +58,7 @@ test('manifest is local in production; API failure marks public visibility unkno
     throw Error('Isolated API failure')
   }
   try {
-    assert.deepEqual(await fetchCityHeroPhotos({ allowPartial: true }), { defaults, overrides: {}, overridesAvailable: false })
+    assert.deepEqual(await fetchCityHeroPhotos({ allowPartial: true }), { defaults, overrides: {}, overridesAvailable: false, defaultsAvailable: true })
     assert.deepEqual(requests, ['/city-hero/manifest.json', 'https://api.example.test/api/location/city-hero'])
     await assert.rejects(fetchCityHeroPhotos(), /Isolated API failure/)
   } finally { globalThis.fetch = originalFetch }
@@ -75,7 +75,7 @@ test('public visibility is separate from underlying admin photos, including rese
   assert.ok(publicPhoto(id, { defaults, overrides: { [id]: { hidden: false } } }))
   assert.ok(publicPhoto(id, { defaults, overrides: { [id]: { deleted: true, hidden: false } } }))
   assert.ok(publicPhoto(id, { defaults, overrides: {} }))
-  assert.equal(publicPhoto(id, { defaults, overrides: {}, overridesAvailable: false }), null)
+  assert.equal(publicPhoto(id, { defaults, overrides: {}, overridesAvailable: false, defaultsAvailable: true }), null)
   assert.equal(publicPhoto(null, { defaults, overrides: {} }), null)
   assert.equal(publicPhoto('unknown', { defaults, overrides: {} }), null)
   // Visibility belongs to the selected ID, even where multiple IDs share a file.

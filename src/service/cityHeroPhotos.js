@@ -14,9 +14,17 @@ function uploadedImageUrl(url) {
 }
 
 async function readJson(url) {
-  const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-cache' })
-  if (!response.ok) throw new Error('Не удалось загрузить фоны городов')
-  return response.json()
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: 'application/json' }, cache: 'no-cache', signal: controller.signal,
+    })
+    if (!response.ok) throw new Error('Не удалось загрузить фоны городов')
+    return await response.json()
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function readDefaults() {
@@ -38,16 +46,20 @@ async function readOverrides() {
 // distinct from a successfully fetched empty map, which permits bundled photos.
 export async function fetchCityHeroPhotos({ allowPartial = false } = {}) {
   const defaultsRequest = readDefaults()
+  let defaultsAvailable = true
   let overridesAvailable = true
   const overridesRequest = readOverrides()
   const [defaults, overrides] = await Promise.all([
-    allowPartial ? defaultsRequest.catch(() => []) : defaultsRequest,
+    allowPartial ? defaultsRequest.catch(() => {
+      defaultsAvailable = false
+      return []
+    }) : defaultsRequest,
     allowPartial ? overridesRequest.catch(() => {
       overridesAvailable = false
       return {}
     }) : overridesRequest,
   ])
-  return { defaults, overrides, overridesAvailable }
+  return { defaults, overrides, overridesAvailable, defaultsAvailable }
 }
 
 // Admin previews resolve the underlying photo even while it is hidden. Only

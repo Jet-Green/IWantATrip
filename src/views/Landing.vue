@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch, onMounted, markRaw } from "vue";
+import { computed, ref, watch, markRaw } from "vue";
 import { useHead } from "@unhead/vue";
 import { useLocations } from "../stores/locations";
 import CityHeroImage from "../components/CityHeroImage.vue";
@@ -18,10 +18,7 @@ import TripService from "../service/TripService";
 import ExcursionService from "../service/ExcursionService";
 import PlaceService from "../service/PlaceService";
 import TrackService from "../service/TrackService";
-import {
-  fetchCityHeroPhotos,
-  resolvePublicCityHeroPhoto,
-} from "../service/cityHeroPhotos";
+import { useCityHeroPhoto } from "../composables/useCityHeroPhoto";
 
 const locations = useLocations();
 const city = computed(() =>
@@ -45,15 +42,13 @@ async function refreshSummary() {
     // Keep the bundled city text when fresh data is unavailable, never a stale cached override.
   }
 }
-const photos = ref({ defaults: [], overrides: {}, overridesAvailable: false });
-const photo = computed(() =>
-  resolvePublicCityHeroPhoto(city.value?._id, photos.value),
-);
+const { photo } = useCityHeroPhoto(() => city.value?._id);
 const imageReady = ref(false);
 const showCredit = ref(false);
-watch(photo, () => {
-  imageReady.value = false;
-});
+watch(() => [city.value?._id, photo.value?.image_url], ([id, url], previous) => {
+  showCredit.value = false;
+  if (!previous || id !== previous[0] || url !== previous[1]) imageReady.value = false;
+}, { flush: 'sync' });
 const sections = ref([]);
 let version = 0;
 const services = [
@@ -301,9 +296,6 @@ watch(
   },
   { immediate: true },
 );
-onMounted(async () => {
-  photos.value = await fetchCityHeroPhotos({ allowPartial: true });
-});
 function sectionProps(section, item) {
   return {
     [{
@@ -323,6 +315,7 @@ function sectionProps(section, item) {
     <section class="city-hero" :class="{ 'has-photo': photo && imageReady }">
       <CityHeroImage
         v-if="photo"
+        :key="`${city._id}:${photo.image_url}`"
         class="city-photo"
         :src="photo.image_url"
         :crop="photo.crop"
@@ -334,16 +327,16 @@ function sectionProps(section, item) {
       <div v-if="photo && imageReady" class="photo-shade"></div>
       <div class="hero-inner">
         <button class="reset-city" @click="locations.resetLocation()">
-          ← Все города
+          <MdiIcon name="arrow-left" :size="16" class="link-arrow" aria-hidden="true" /> Все города
         </button>
         <h1>{{ cityName }}</h1>
         <p v-if="citySummary" class="city-summary" data-testid="city-summary">{{ citySummary }}</p>
         <div class="hero-actions">
           <a href="#city-tours" class="hero-cta"
-            >Выбрать тур <span aria-hidden="true">↗</span></a
+            >Выбрать тур <MdiIcon name="arrow-right" :size="20" class="link-arrow link-arrow--up" aria-hidden="true" /></a
           >
           <a href="#city-excursions" class="hero-secondary">Найти экскурсию</a>
-          <a href="#guide" class="all-services-link">Все разделы ↓</a>
+          <a href="#guide" class="all-services-link">Все разделы <MdiIcon name="arrow-right" :size="16" class="link-arrow link-arrow--down" aria-hidden="true" /></a>
         </div>
       </div>
       <div v-if="photo && imageReady" class="photo-credit">
@@ -433,13 +426,13 @@ function sectionProps(section, item) {
           <div v-else-if="section.error" class="empty-state" role="status">
             <p>Не удалось загрузить предложения. Попробуйте ещё раз.</p>
             <button class="text-link" @click="loadCity">
-              Повторить загрузку →
+              Повторить загрузку <MdiIcon name="arrow-right" :size="16" class="link-arrow" aria-hidden="true" />
             </button>
           </div>
           <div v-else-if="!section.items.length" class="empty-state">
             <p>{{ section.empty }}</p>
             <router-link :to="section.path" class="text-link"
-              >Открыть каталог <span aria-hidden="true">↗</span></router-link
+              >Открыть каталог <MdiIcon name="arrow-right" :size="20" class="link-arrow link-arrow--up" aria-hidden="true" /></router-link
             >
           </div>
           <div v-else class="cards-grid">
@@ -489,14 +482,14 @@ function sectionProps(section, item) {
             class="section-more"
           >
             <router-link :to="section.path" class="load-more-button">
-              {{ section.moreLabel }} <span aria-hidden="true">↗</span>
+              {{ section.moreLabel }} <MdiIcon name="arrow-right" :size="20" class="link-arrow link-arrow--up" aria-hidden="true" />
             </router-link>
           </div>
           <router-link
             v-if="section.key === 'trips'"
             to="/catalog"
             class="order-tours-link"
-            >Туры на заказ — выбрать программу →</router-link
+            >Туры на заказ — выбрать программу <MdiIcon name="arrow-right" :size="16" class="link-arrow" aria-hidden="true" /></router-link
           >
         </section>
       </section>
@@ -623,9 +616,11 @@ h1 {
   gap: 26px;
   padding: 17px 24px;
 }
-.hero-cta span {
-  font-size: 24px;
-}
+.link-arrow { flex: 0 0 auto; }
+.link-arrow--up { transform: rotate(-45deg); }
+.link-arrow--down { transform: rotate(90deg); }
+.hero-cta .link-arrow { width: 24px; height: 24px; }
+.reset-city, .all-services-link, .load-more-button, .order-tours-link { gap: 6px; }
 .hero-secondary {
   background: #63bed8;
   padding: 20px 24px;
@@ -943,9 +938,7 @@ h2 {
     padding: 12px 17px;
     gap: 18px;
   }
-  .hero-cta span {
-    font-size: 20px;
-  }
+  .hero-cta .link-arrow { width: 20px; height: 20px; }
   .hero-secondary {
     padding: 16px 14px;
     font-size: 12px;
