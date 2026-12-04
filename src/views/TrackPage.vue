@@ -563,8 +563,10 @@ onBeforeUnmount(() => {
             target="_blank"
             rel="noopener noreferrer"
             class="public-action public-action--secondary track-detail__external"
-            >Открыть в OpenStreetMap ↗</a
           >
+            Открыть в OpenStreetMap
+            <MdiIcon name="arrow-right" :size="16" style="transform: rotate(-45deg)" aria-hidden="true" />
+          </a>
         </section>
       </div>
     </template>

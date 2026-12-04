@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 
 const emit = defineEmits(['load', 'error'])
 const props = defineProps({
@@ -9,6 +9,42 @@ const props = defineProps({
   mode: { type: String, default: 'auto' },
   alt: { type: String, default: '' },
   loading: { type: String, default: 'eager' },
+})
+
+const image = ref(null)
+const attempt = ref(0)
+let retryTimer
+function loaded(event) {
+  if (event.target !== image.value) return
+  clearTimeout(retryTimer)
+  emit('load', event)
+}
+function failed(event) {
+  if (event.target !== image.value) return
+  emit('error', event)
+  clearTimeout(retryTimer)
+  if (attempt.value < 2) retryTimer = setTimeout(() => { attempt.value++ }, 800 * (attempt.value + 1))
+}
+async function checkCached() {
+  await nextTick()
+  if (image.value?.complete && image.value.naturalWidth > 0) loaded({ target: image.value })
+}
+function resume() {
+  if (image.value?.naturalWidth > 0) return
+  attempt.value++
+}
+watch(() => props.src, () => {
+  clearTimeout(retryTimer)
+  attempt.value = 0
+  checkCached()
+}, { flush: 'post' })
+onMounted(() => {
+  checkCached()
+  window.addEventListener('online', resume)
+})
+onBeforeUnmount(() => {
+  clearTimeout(retryTimer)
+  window.removeEventListener('online', resume)
 })
 
 const framing = computed(() => {
@@ -26,12 +62,14 @@ const framing = computed(() => {
 <template>
   <div class="photo-frame" :class="`photo-frame--${mode}`" :style="framing">
     <img
+      ref="image"
+      :key="`${src}:${attempt}`"
       :src="src"
       :alt="alt"
       :loading="loading"
       draggable="false"
-      @load="emit('load', $event)"
-      @error="emit('error', $event)"
+      @load="loaded"
+      @error="failed"
     />
   </div>
 </template>
