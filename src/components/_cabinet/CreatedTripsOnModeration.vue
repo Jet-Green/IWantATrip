@@ -1,92 +1,48 @@
 <script setup>
-import { ref, onMounted, watch, computed, } from "vue";
 import CabinetTrip from "../cards/CabinetTrip.vue";
 import { useAuth } from "../../stores/auth.js";
 import { useTrips } from "../../stores/trips.js";
+import { useCreatedTrips } from "../../composables/useCreatedTrips.js";
 
-let userStore = useAuth();
-let tripStore = useTrips();
-
-let page = 1
-let allTrips = ref([])
-let loading = ref(true)
-let query = ref('')
-let userId = userStore.user._id
-let showMoreButton = ref(true)
-async function getAllTrips() {
-    loading.value = true
-
-    let filter = {
-        // $or: [
-        //     { "name": { $regex: query.value, $options: 'i' } },
-        //     { "parent": { $exists: true } }
-        // ],
-        "isModerated": { $eq: false },
-    };
-
-    let response = await tripStore.getCreatedTripsInfoByUserId(userId, filter,query.value, page) || []
-    page=response.page
-    response=response.data
-    response?.length < 15 ? showMoreButton.value = false : showMoreButton.value = true
-    if (response?.length>0){
-        allTrips.value.push(...response)
-    }
-    loading.value = false
-}
-
-// Перечитываем список с начала: сбросить page обязательно — сервер,
-// отсеяв туры по поиску, листает страницы вперёд и возвращает номер,
-// на котором остановился. Без сброса повторный запрос уходит за уже
-// пройденную страницу и список оказывается пустым.
-async function deleteTrip() {
-    allTrips.value = []
-    page = 1
-    await getAllTrips()
-}
-
-async function getNextTrips() {
-    page++
-    await getAllTrips()
-}
-watch(query, (newQuery, oldQuery) => {
-    if (query.value.length > 2 || newQuery.length <= oldQuery.length) {
-        localStorage.setItem("cabinetQuery", query.value);
-        allTrips.value = []
-        page = 1
-        getAllTrips()
-    }
-})
-
-onMounted(async () => {
-    query.value = localStorage.getItem("cabinetQuery") ?? '';
-    tripStore.cabinetTripsCursor = 0
-    await getAllTrips()
+const userStore = useAuth();
+const tripStore = useTrips();
+const { allTrips, loading, query, error, showMoreButton, reloadTrips, getNextTrips, retry } = useCreatedTrips({
+    getUserId: () => userStore.user?._id,
+    getFilter: () => ({
+        isModerated: { $eq: false }
+    }),
+    fetchTrips: (...args) => tripStore.getCreatedTripsInfoByUserId(...args)
 });
-
 </script>
 <template>
     <div>
-        <a-input v-model:value="query" placeholder="поиск" allow-clear />
+        <a-input aria-label="Поиск созданных туров" v-model:value="query" placeholder="поиск" allow-clear />
     </div>
-    <a-col :span="24" v-if="loading" class="d-flex justify-center">
-        <img src="../../assets/images/founddog.webp" alt="not found" style="height: 150px;">
+    <a-col :span="24" v-if="loading && !allTrips.length" class="d-flex justify-center">
+        <img src="../../assets/images/founddog.webp" alt="Загрузка туров" style="height: 150px;">
     </a-col>
     <a-col :span="24" v-else>
         <a-row :gutter="[8, 8]" class="mt-8" v-if="allTrips.length > 0">
-            <a-col :lg="8" :sm="12" :xs="24" v-for="(trip, index) of allTrips" :key="trip._id">
+            <a-col :lg="8" :sm="12" :xs="24" v-for="trip of allTrips" :key="trip._id">
                 <CabinetTrip :trip="trip" :actions="['delete', 'info', 'edit', 'msg', 'transports', 'editComment']"
-                    @deleteTrip="deleteTrip" @updateTrip="getAllTrips" />
+                    @deleteTrip="reloadTrips" @updateTrip="reloadTrips" />
             </a-col>
           
 
         </a-row>
-        <a-row :lg="8" :sm="12" :xs="24" v-else>
+        <a-row :lg="8" :sm="12" :xs="24" v-else-if="!error">
             Нет туров
         </a-row>
-        <a-row>
+        <a-row v-if="error" role="alert">
             <a-col :span="24">
-                <div class="justify-center d-flex ma-16" @click="getNextTrips()">
-                    <a-button>Ещё</a-button>
+                <p>{{ error }}</p>
+                <a-button :loading="loading" @click="retry">Повторить</a-button>
+            </a-col>
+        </a-row>
+        <a-row v-if="showMoreButton && !error">
+            <a-col :span="24">
+                <div class="justify-center d-flex ma-16">
+                    <a-button :loading="loading" :disabled="loading" @click="getNextTrips">Ещё</a-button>
                 </div>
             </a-col>
         </a-row>
