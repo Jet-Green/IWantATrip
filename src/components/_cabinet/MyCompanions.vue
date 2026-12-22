@@ -88,8 +88,8 @@ onMounted(async () => {
               ? 'female'
               : 'not-matter',
         ]">
-          <MdiIcon v-if="request.gender == Female" name="gender-female" />
-          <MdiIcon v-if="request.gender == Male" name="gender-female" />
+          <MdiIcon v-if="companion?.companionGender == 'Женщина'" name="gender-female" />
+          <MdiIcon v-else-if="companion?.companionGender == 'Мужчина'" name="gender-male" />
           <MdiIcon v-else name="human-male-female" />
           {{
             companion?.companionGender == "Мужчина"

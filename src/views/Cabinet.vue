@@ -11,6 +11,7 @@ import PlaceService from "../service/PlaceService";
 import TrackService from "../service/TrackService";
 import GuideService from "../service/GuideService";
 import PhotosService from "../service/PhotosService";
+import CompanionService from "../service/CompanionService";
 
 
 const userStore = useAuth();
@@ -33,6 +34,7 @@ let showBookingNotifications = ref(false)
 
 let moderationCounts = ref({
   trips: null,
+  companions: null,
   excursions: null,
   places: null,
   tracks: null,
@@ -92,6 +94,7 @@ const toArrayLength = (value) => {
 const fetchModerationCounts = async () => {
   const results = await Promise.allSettled([
     TripService.findForModeration(),
+    CompanionService.getCompanionsOnModeration(),
     ExcursionService.getExcursionsOnModeration(),
     PlaceService.getAll(1, { isModerated: false, isRejected: false }),
     TrackService.getAll(1, { isModerated: false, isRejected: false }),
@@ -99,10 +102,11 @@ const fetchModerationCounts = async () => {
     PhotosService.findPhotosOnModeration(),
   ])
 
-  const [tripsRes, excursionsRes, placesRes, tracksRes, guidesRes, photosRes] = results
+  const [tripsRes, companionsRes, excursionsRes, placesRes, tracksRes, guidesRes, photosRes] = results
 
   moderationCounts.value = {
     trips: tripsRes.status === "fulfilled" ? toArrayLength(tripsRes.value?.data) : 0,
+    companions: companionsRes.status === "fulfilled" ? toArrayLength(companionsRes.value?.data) : 0,
     excursions: excursionsRes.status === "fulfilled" ? toArrayLength(excursionsRes.value?.data) : 0,
     places: placesRes.status === "fulfilled" ? toArrayLength(placesRes.value?.data) : 0,
     tracks: tracksRes.status === "fulfilled" ? toArrayLength(tracksRes.value?.data?.tracks) : 0,
@@ -228,7 +232,16 @@ onMounted(async () => {
                 </span>
               </a-menu-item>
               <a-menu-item key="/cabinet/catalog-trips-moderation/on-moderation">Каталог</a-menu-item>
-              <a-menu-item key="/cabinet/moderation-companions">Попутчики</a-menu-item>
+              <a-menu-item key="/cabinet/moderation-companions">
+                <span class="moderation-menu-item">
+                  Попутчики
+                  <a-badge
+                    v-if="moderationCounts.companions > 0"
+                    class="moderation-count-badge"
+                    :count="moderationCounts.companions"
+                  />
+                </span>
+              </a-menu-item>
               <a-menu-item key="/cabinet/moderation-excursions">
                 <span class="moderation-menu-item">
                   Экскурсии

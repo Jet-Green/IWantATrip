@@ -65,7 +65,7 @@ onMounted(async () => {
         <a-col :span="24">
             <h3>Попутчики на модерации</h3>
             <a-row :gutter="[8, 8]" class="mt-8">
-                <a-col :lg="8" :sm="12" :xs="24" v-for="companion in companions">
+                <a-col :lg="8" :sm="12" :xs="24" v-for="companion in companions" :key="companion._id">
                     <a-card class="card" hoverable>
                         <div>
                             <MdiIcon name="human-male-female" />{{ companion.name }}
@@ -82,8 +82,8 @@ onMounted(async () => {
                                     ? 'female'
                                     : 'not-matter',
                         ]">
-                            <MdiIcon v-if="request.gender == Female" name="gender-female" />
-                            <MdiIcon v-if="request.gender == Male" name="gender-female" />
+                            <MdiIcon v-if="companion.companionGender == 'Женщина'" name="gender-female" />
+                            <MdiIcon v-else-if="companion.companionGender == 'Мужчина'" name="gender-male" />
                             <MdiIcon v-else name="human-male-female" />
                             {{ companion.companionGender == "Мужчина" ? "Мужчину" : companion.companionGender ==
                                 "Женщина" ? "Женщину" : "Не важно"

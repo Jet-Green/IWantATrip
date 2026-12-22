@@ -50,9 +50,9 @@ onMounted(async () => {
       <a-card class="card" hoverable>
         <MdiIcon name="human-cane" />{{ ageString(request?.age) }}
         <div :class="[request.gender == 'Male' ? 'male' : 'female']">
-        <MdiIcon v-if="request.gender==Female" name="gender-female" />
-        <MdiIcon v-if="request.gender==Male" name="gender-female" />
-        <MdiIcon v-else name="human-male-female"  />
+        <MdiIcon v-if="request.gender == 'Female'" name="gender-female" />
+        <MdiIcon v-else-if="request.gender == 'Male'" name="gender-male" />
+        <MdiIcon v-else name="human-male-female" />
             {{
     request.gender == "Male"
     ? "Мужчина"
