@@ -23,6 +23,7 @@ import { usePhotos } from "../../stores/photos.js";
 import datePlugin from '../../plugins/dates'
 
 import TripService from "../../service/TripService";
+import { getTripRegionOptions, filterTripRegionOption } from "../../utils/tripRegions";
 
 const userStore = useAuth()
 const tripStore = useTrips()
@@ -282,7 +283,7 @@ let form = ref({
     privetMirYookassaDecision: null,
 });
 // для a-select с регионами тура
-let tripRegions = computed(() => appStore.appState[0]?.tripRegions.map((name) => { return { value: name } }) ?? [])
+let tripRegions = computed(() => getTripRegionOptions(appStore.appState?.[0]?.tripRegions))
 const hasPartner = computed(() => String(form.value.partner || '').trim().length > 0);
 const canEnableLoyalty = computed(() => !hasPartner.value || Boolean(form.value.canSellPartnerTour));
 const daysToTripStart = computed(() => getDaysToTripStart(form.value.start));
@@ -752,6 +753,9 @@ let formSchema = yup.object({
                                 Регион тура
                                 <a-select :value="value" @update:value="handleChange" style="width: 100%"
                                     :options="tripRegions"
+                                    :filter-option="filterTripRegionOption"
+                                    show-search
+                                    allow-clear
                                     placeholder="На море, Кавказ, Урал, Заполярье, Кунгурские пещеры">
                                 </a-select>
                                 <span class="text-caption">

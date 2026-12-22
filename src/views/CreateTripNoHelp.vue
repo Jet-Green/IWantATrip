@@ -22,6 +22,7 @@ import { usePhotos } from "../stores/photos";
 
 import TripService from "../service/TripService";
 import datePlugin from '../plugins/dates'
+import { getTripRegionOptions, filterTripRegionOption } from "../utils/tripRegions";
 
 import dayjs from "dayjs";
 import locale from "ant-design-vue/es/date-picker/locale/ru_RU";
@@ -191,7 +192,7 @@ let form = reactive({
   loyalty: getDefaultLoyalty(),
 });
 // для a-select с регионами тура
-let tripRegions = computed(() => appStore.appState[0]?.tripRegions.map((name) => { return { value: name } }) ?? [])
+let tripRegions = computed(() => getTripRegionOptions(appStore.appState?.[0]?.tripRegions))
 const hasPartner = computed(() => String(form.partner || '').trim().length > 0);
 const canEnableLoyalty = computed(() => !hasPartner.value || Boolean(form.canSellPartnerTour));
 
@@ -874,6 +875,7 @@ onMounted(async () => {
                   Регион (направление) тура <span class="text-caption">пользователь будет искать ваш тур по этому ключевому слову</span>
                 </div>
                 <a-select :value="value" @update:value="handleChange" style="width: 100%" :options="tripRegions"
+                  :filter-option="filterTripRegionOption"
                   placeholder="На море, Кавказ, Урал, Заполярье, Кунгурские пещеры" show-search allowClear>
                 </a-select>
               </Field>

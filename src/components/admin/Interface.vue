@@ -57,18 +57,28 @@ async function deleteBus(_id) {
 }
 
 async function addTripRegion() {
-    if (tripRegion.value.length > 2 && tripRegion.value.length <= 35) {
-        let res = await appStateStore.addTripRegion(tripRegion.value.trim())
-        if (res.status == 200) {
+    const normalized = tripRegion.value.trim()
+    if (normalized.length > 2 && normalized.length <= 35) {
+        const normalizedKey = normalized.toLocaleLowerCase('ru')
+        const exists = (appStateStore.appState?.[0]?.tripRegions || []).some(
+            (region) => String(region ?? '').trim().toLocaleLowerCase('ru') === normalizedKey
+        )
+        if (exists) {
             message.config({ duration: 3 });
-            message.success({ content: `Регион "${tripRegion.value}" создан` });         
+            message.warning({ content: `Регион "${normalized}" уже существует` });
+            return
+        }
+        let res = await appStateStore.addTripRegion(normalized)
+        if (res?.status == 200) {
+            message.config({ duration: 3 });
+            message.success({ content: `Регион "${normalized}" создан` });         
             await appStateStore.refreshState();
             tripRegion.value = ''
-        } else {
+        } else if (res) {
             message.config({ duration: 3 });
             message.error({ content: 'Ошибка при создании региона' });
         }
-    } else if (tripRegion.value.length > 35) {
+    } else if (normalized.length > 35) {
         message.config({ duration: 2 });
         message.error({ content: 'Слишком длинное название региона' });
     } else {
@@ -126,7 +136,7 @@ onMounted(async () => {
             <a-input placeholder="На море, Кавказ, Урал, Кунгурские пещеры" size="large" v-model:value="tripRegion"></a-input>
             <a-button type="primary" class="ml-12 lets_go_btn" @click="addTripRegion">добавить</a-button>
         </a-col>
-        <a-col v-for="region of appStateStore.appState[0].tripRegions" class="ma-8" style="cursor: pointer">
+        <a-col v-for="region of appStateStore.appState[0].tripRegions" :key="region" class="ma-8" style="cursor: pointer">
             <a-popconfirm title="Удалить?" ok-text="Да" cancel-text="Нет"
                 @confirm="() => { deleteTripRegion(region) }">
                 <div class="name-wrapper">{{ region }}</div>
